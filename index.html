@@ -59,6 +59,9 @@
     <!-- פתיחה: NOA, והתמונות מתחלפות בתוך האות O. בנייד המילה גבוהה וממלאת את המסך, והטקסט מתחתיה -->
     <section class="hero" id="hero" aria-labelledby="hero-title">
       <div class="hero__stage">
+        <!-- רק בטלפון: תמונה גדולה מעל המילה. מתחלפת יחד עם זו שב-O, ומקבלת את התמונה שהייתה בה -->
+        <div class="hero__cover" aria-hidden="true"><img src="images/hero-nude-1100.webp" srcset="images/hero-nude-700.webp 700w, images/hero-nude-1100.webp 1100w, images/hero-nude-1440.webp 1440w" sizes="max(100vw, 45vh)" width="1440" height="1920" alt="" loading="lazy" fetchpriority="high"></div>
+
         <!-- האותיות הן קווי מתאר של Nexus_Fs Black, ולכן הפונט עצמו לא נטען בדף -->
         <svg class="hero__letters" viewBox="0 0 1552 728" preserveAspectRatio="none" aria-hidden="true">
           <defs>
@@ -83,16 +86,13 @@
         <div class="hero__photo" data-slides="hero-burgundy:700,1195 hero-nude:700,1100,1440 hero-navy:700,1100,1440 hero-gel:700,1100,1440 hero-dots:700,1100,1440">
           <img src="images/french-almond-1100.webp"
                srcset="images/french-almond-700.webp 700w, images/french-almond-1100.webp 1100w, images/french-almond-1440.webp 1440w"
-               sizes="(max-width: 959px) and (orientation: portrait) max(100vw, 75vh), (max-width: 959px) 60vw, 100vw" width="1440" height="1920" fetchpriority="high"
+               sizes="(max-width: 959px) 60vw, 100vw" width="1440" height="1920" fetchpriority="high"
                alt="ציפורני שקד ארוכות בפרנץ' לבן, עבודה שלי">
           <span class="hero__shine" aria-hidden="true"></span>
         </div>
         <button class="hero__pause" id="hero-pause" type="button" aria-label="לעצור את החלפת התמונות" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="is-pause" d="M9 6v12M15 6v12"/><path class="is-play" d="M9 6l9 6-9 6z"/></svg></button>
 
-        <!-- בטלפון המסך הראשון הוא רק תמונה ו-NOA. החץ מוביל להסברים שמתחת -->
-        <a class="hero__down" href="#start" aria-label="לגלול להסבר על הקורסים"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-
-        <div class="hero__text" id="start">
+        <div class="hero__text">
           <!-- הכותרת מצוירת בפונט Discovery_Fs Black, כדי שתיראה זהה בכל מכשיר. לשינוי הנוסח: source/draw_title.py -->
           <h1 id="hero-title"><span class="sr">קורסים והשתלמויות בבניית ציפורניים</span>
             <svg class="hero__line" viewBox="0 0 8189 774" aria-hidden="true"><path d="M286 252H343C393 252 429 279 429 347V619H619V350C619 167 520 92 347 92H23V250L109 252V414C109 449 92 464 64 464C44 464 33 462 19 459L0 611C28 623 63 628 105 628C212 628 286 571 286 416ZM902 619V92H712V619ZM994 425 1184 385V92H994ZM1467 619V92H1277V619ZM1936 622C2058 622 2153 540 2153 351C2153 195 2062 88 1934 88C1854 88 1793 115 1751 179L1710 92H1530L1531 103L1622 299C1604 343 1589 383 1580 423L1536 619H1718L1776 356C1793 273 1832 246 1883 246C1932 246 1964 284 1964 355C1964 432 1940 454 1907 459C1877 463 1851 458 1838 456L1817 610C1848 618 1890 622 1936 622ZM2509 619 2687 135V92H2379L2380 0H2193L2192 249H2445L2301 619ZM3012 252H3069C3119 252 3155 279 3155 347V619H3345V350C3345 167 3246 92 3073 92H2749V250L2835 252V414C2835 449 2818 464 2790 464C2770 464 2759 462 2745 459L2726 611C2754 623 2789 628 2831 628C2938 628 3012 571 3012 416ZM3702 404 3878 382V92H3702ZM3796 633C4036 633 4150 503 4150 327V92H3960V338C3959 431 3912 477 3796 477C3678 477 3618 429 3618 338V92H3428V327C3428 503 3539 633 3796 633ZM4430 619V330L4240 350V619ZM4763 619V357C4763 190 4701 92 4516 92H4226V252H4455C4544 252 4573 293 4573 381V619ZM5053 619V92H4863V619ZM5707 462H5533V249H5621C5678 249 5707 276 5707 328ZM5888 619V325C5888 165 5812 92 5649 92H5352V619ZM5973 425 6163 385V92H5973ZM6502 635C6686 635 6784 529 6784 360C6784 191 6681 85 6502 85C6324 85 6221 191 6221 360C6221 529 6318 635 6502 635ZM6502 245C6557 245 6596 285 6596 356C6593 436 6557 474 6502 474C6451 474 6409 440 6409 356C6412 280 6448 245 6502 245ZM7269 619V325C7269 180 7180 92 7057 92H6823V252H6988C7042 252 7079 278 7079 346V619ZM7552 619V92H7362V619ZM7910 456 7889 607C7923 615 7951 618 7993 615C8101 608 8189 525 8189 348C8189 177 8105 97 7962 92H7638V252H7910C7966 252 7999 287 8003 359C8006 413 7990 442 7967 451C7948 458 7926 458 7910 456ZM7834 774V322L7646 343V774Z"/></svg>
@@ -103,6 +103,9 @@
             <a class="btn btn--go" href="#contact"><span>בואי ללמוד איתי</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
           </div>
         </div>
+
+        <!-- רק בטלפון: חץ שמזמין לגלול -->
+        <a class="hero__down" href="#courses" aria-label="לגלול לקורסים"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
 
         <nav class="hero__courses" aria-label="מעבר ישיר לקורס">
           <a href="#acrylic"><span><strong>יסודות באקריל</strong>למתחילות, 4 עד 6 מפגשים</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>

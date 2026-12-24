@@ -59,9 +59,6 @@
     <!-- פתיחה: NOA, והתמונות מתחלפות בתוך האות O. בנייד המילה גבוהה וממלאת את המסך, והטקסט מתחתיה -->
     <section class="hero" id="hero" aria-labelledby="hero-title">
       <div class="hero__stage">
-        <!-- רק בטלפון: תמונה גדולה מעל המילה. מתחלפת יחד עם זו שב-O, ומקבלת את התמונה שהייתה בה -->
-        <div class="hero__cover" aria-hidden="true"><img src="images/hero-nude-1100.webp" srcset="images/hero-nude-700.webp 700w, images/hero-nude-1100.webp 1100w, images/hero-nude-1440.webp 1440w" sizes="max(100vw, 45vh)" width="1440" height="1920" alt="" loading="lazy" fetchpriority="high"></div>
-
         <!-- האותיות הן קווי מתאר של Nexus_Fs Black, ולכן הפונט עצמו לא נטען בדף -->
         <svg class="hero__letters" viewBox="0 0 1552 728" preserveAspectRatio="none" aria-hidden="true">
           <defs>
@@ -86,11 +83,14 @@
         <div class="hero__photo" data-slides="hero-burgundy:700,1195 hero-nude:700,1100,1440 hero-navy:700,1100,1440 hero-gel:700,1100,1440 hero-dots:700,1100,1440">
           <img src="images/french-almond-1100.webp"
                srcset="images/french-almond-700.webp 700w, images/french-almond-1100.webp 1100w, images/french-almond-1440.webp 1440w"
-               sizes="(max-width: 959px) 60vw, 100vw" width="1440" height="1920" fetchpriority="high"
+               sizes="(max-width: 959px) and (orientation: portrait) max(100vw, 75vh), (max-width: 959px) 60vw, 100vw" width="1440" height="1920" fetchpriority="high"
                alt="ציפורני שקד ארוכות בפרנץ' לבן, עבודה שלי">
           <span class="hero__shine" aria-hidden="true"></span>
         </div>
         <button class="hero__pause" id="hero-pause" type="button" aria-label="לעצור את החלפת התמונות" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="is-pause" d="M9 6v12M15 6v12"/><path class="is-play" d="M9 6l9 6-9 6z"/></svg></button>
+
+        <!-- רק בטלפון: חץ שמזמין לגלול אל הקורסים -->
+        <a class="hero__down" href="#courses" aria-label="לגלול לקורסים"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
 
         <div class="hero__text">
           <!-- הכותרת מצוירת בפונט Discovery_Fs Black, כדי שתיראה זהה בכל מכשיר. לשינוי הנוסח: source/draw_title.py -->
@@ -103,9 +103,6 @@
             <a class="btn btn--go" href="#contact"><span>בואי ללמוד איתי</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
           </div>
         </div>
-
-        <!-- רק בטלפון: חץ שמזמין לגלול -->
-        <a class="hero__down" href="#courses" aria-label="לגלול לקורסים"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
 
         <nav class="hero__courses" aria-label="מעבר ישיר לקורס">
           <a href="#acrylic"><span><strong>יסודות באקריל</strong>למתחילות, 4 עד 6 מפגשים</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>

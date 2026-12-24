@@ -16,7 +16,7 @@
   var phone = window.matchMedia("(max-width: 959px)"), narrow = window.matchMedia("(max-width: 759px)");
   var courses = all(".course"), open = -1, ride = 0;
 
-  var strip = hero.querySelector(".hero__courses"), slipMax = 0, down = hero.querySelector(".hero__down");
+  var strip = hero.querySelector(".hero__courses"), slipMax = 0;
 
   function measure() {
     ["--slip", "--linger"].forEach(function (k) { hero.style.removeProperty(k); });
@@ -26,9 +26,7 @@
   }
 
   /* ---------- התמונות מתחלפות באות O ---------- */
-  // בטלפון התמונה ממלאת את כל המסך (שער), ולכן היא מתחלפת לאט יותר
-  var cover = window.matchMedia("(max-width: 959px) and (orientation: portrait)");
-  function every() { return cover.matches ? 4600 : 3400; }     // כל כמה זמן מתחלפת תמונה, באלפיות שנייה
+  var EVERY = 3400;                        // כל כמה זמן מתחלפת תמונה, באלפיות שנייה
   var box = hero.querySelector(".hero__photo"), shine = box.querySelector(".hero__shine");
   var pause = $("#hero-pause"), slides = [photo], queue = [], at = 0, timer = 0;
 
@@ -59,14 +57,14 @@
     var away = r.bottom < 80 || r.top > window.innerHeight - 40;
     var resting = away || document.hidden || pause.classList.contains("is-paused");
     if (!resting && slides.length > 1) nextSlide();
-    timer = setTimeout(tickSlides, every());
+    timer = setTimeout(tickSlides, EVERY);
   }
   function startSlides() {
     var net = navigator.connection;
     if (calm.matches || !window.Promise || !photo.decode || (net && net.saveData)) return;
     var list = box.dataset.slides.split(" ");
     // התמונות נטענות אחת אחת, אחרי שהדף עצמו מוכן. בטלפון רק הבאה בתור, כדי לא להוריד תמונות שלא יראו
-    if (cover.matches) { queue = list.slice(1); loadSlide(list[0]); }
+    if (phone.matches) { queue = list.slice(1); loadSlide(list[0]); }
     else list.reduce(function (p, spec) { return p.then(function () { return loadSlide(spec); }); }, Promise.resolve());
     pause.hidden = false;
     clearTimeout(timer);
@@ -86,23 +84,12 @@
       hero.style.setProperty("--slip", Math.min(slipMax, y * .4).toFixed(1) + "px");
       hero.style.setProperty("--linger", clamp((strip.getBoundingClientRect().top - 84) / 80, 0, 1).toFixed(2));   // נמוג לפני שהוא מגיע לסרגל העליון
     }
-    // בטלפון התמונה נשארת מעט מאחור, והקורסים מחליקים מעליה
-    if (!calm.matches && y < window.innerHeight * 1.2) {
-      box.style.transform = cover.matches ? "translateY(" + (y * .3).toFixed(1) + "px)" : "";
-      // האותיות והכותרת נשארות מעט מאחור ונמוגות, לפני שדף הקורסים מכסה אותן
-      [letters, words, down].forEach(function (el) {
-        el.style.transform = cover.matches ? "translateY(" + (y * .14).toFixed(1) + "px)" : "";
-        el.style.opacity = cover.matches ? clamp(1.12 - y / (window.innerHeight * .62), 0, 1).toFixed(3) : "";
-      });
-    }
-    down.classList.toggle("is-gone", y > window.innerHeight * .5);      // החץ סיים את התפקיד שלו
     top.classList.toggle("is-floating", y > 24);
     tuck(y);
   }
 
   // בטלפון הסרגל מפנה את המסך כשקוראים למטה, וחוזר בגלילה קטנה למעלה.
   // בזמן שקוראים על קורס הוא נשאר, ומציג את שלושת הקורסים במקום חלקי הדף. כך מחליפים קורס בלי לחזור לתמונות
-  var letters = hero.querySelector(".hero__letters"), words = hero.querySelector(".hero__text");
   var panel = $(".courses__panel"), sticky = $("#sticky"), seen = window.scrollY, went = 0, reading = false;
   function tuck(y) {
     var step = y - seen, H = window.innerHeight;
@@ -675,7 +662,7 @@
   // תמונות הקורסים נפתחות כשהן נכנסות למסך
   var rack = $("#course-tabs");
   var openRack = function () { rack.classList.add("is-open"); setTimeout(function () { rack.classList.add("is-settled"); }, 1300); };
-  if (calm.matches) openRack(); else once([rack], { rootMargin: "100000px 0px -10% 0px" }, openRack);
+  if (calm.matches) openRack(); else once([rack], { rootMargin: "100000px 0px " + (phone.matches ? "0px" : "-10%") + " 0px" }, openRack);
 
   // שלבי הלימוד נבנים כשמגיעים אליהם, ושוב בכל פעם שפותחים קורס
   var stepsIO = new IntersectionObserver(function (entries) {

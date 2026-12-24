@@ -14,28 +14,17 @@
   var photo = hero.querySelector(".hero__photo img");
   var top = $(".top");
   var phone = window.matchMedia("(max-width: 959px)");
-  var flow = false;
 
   var strip = hero.querySelector(".hero__courses"), slipMax = 0;
 
   function measure() {
-    ["--g", "--drift", "--slip", "--linger"].forEach(function (k) { hero.style.removeProperty(k); });
-    flow = phone.matches && !calm.matches;
+    ["--slip", "--linger"].forEach(function (k) { hero.style.removeProperty(k); });
     // במחשב הסרגל יורד לאט מהדף, עד שהוא יושב בדיוק על הגבול בין הפתיחה לקורסים
     slipMax = phone.matches || calm.matches ? 0 : Math.max(0, hero.getBoundingClientRect().bottom - strip.getBoundingClientRect().top - strip.offsetHeight / 2);
     onScroll();
   }
 
-  // נייד: האותיות נשארות מעט מאחור, והכרטיס נפתח לכל הרוחב עד שהוא באמצע המסך
-  function setFlow() {
-    var r = box.getBoundingClientRect(), H = window.innerHeight;
-    if (r.bottom < -50) return;
-    hero.style.setProperty("--drift", clamp(window.scrollY / H, 0, 1).toFixed(3));
-    var way = Math.max(120, r.top + window.scrollY + r.height / 2 - (H + 96) / 2);   // 96: הסרגל הצף
-    hero.style.setProperty("--g", clamp(window.scrollY / way, 0, 1).toFixed(3));
-  }
-
-  /* ---------- התמונות מתחלפות: במחשב באות O, בנייד בכרטיס ---------- */
+  /* ---------- התמונות מתחלפות באות O ---------- */
   var EVERY = 3400;                       // כל כמה זמן מתחלפת תמונה, באלפיות שנייה
   var box = hero.querySelector(".hero__photo"), shine = box.querySelector(".hero__shine");
   var pause = $("#hero-pause"), slides = [photo], at = 0, timer = 0;
@@ -88,7 +77,6 @@
   /* ---------- כותרת עליונה ---------- */
   function onScroll() {
     var y = window.scrollY;
-    if (flow) setFlow();
     if (slipMax && y < window.innerHeight * 1.2) {
       hero.style.setProperty("--slip", Math.min(slipMax, y * .4).toFixed(1) + "px");
       hero.style.setProperty("--linger", clamp((strip.getBoundingClientRect().top - 84) / 80, 0, 1).toFixed(2));   // נמוג לפני שהוא מגיע לסרגל העליון

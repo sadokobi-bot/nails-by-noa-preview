@@ -104,17 +104,20 @@
   /* ---------- חזרה למעלה ---------- */
   var up = document.querySelector(".to-top"), foot = document.querySelector(".foot"), form = document.querySelector("#contact");
   if (!up) return;
-  var narrow = window.matchMedia("(max-width: 959px)"), due = 0;
+  var narrow = window.matchMedia("(max-width: 959px)"), due = 0, was = window.scrollY, back = false;
   function place() {
     due = 0;
     var H = window.innerHeight, y = window.scrollY, all = document.documentElement.scrollHeight - H;
     var below = Math.max(0, H - foot.getBoundingClientRect().top);              // כמה מהתחתית כבר על המסך. הכפתור נשאר מעליה
     var box = form ? form.getBoundingClientRect() : null;
     var typing = narrow.matches && box && box.top < H * .75 && !below;          // בנייד לא מסתירים את שדות הטופס
-    up.classList.toggle("is-on", y > H * .9 && !typing);
-    open.classList.toggle("is-above", up.classList.contains("is-on"));           // כפתור הנגישות עולה ומפנה מקום
+    if (Math.abs(y - was) > 6) { back = y < was; was = y; }
+    // בנייד החץ מופיע רק כשגוללים חזרה למעלה או בסוף הדף, כדי לא להסתיר את הטקסט בזמן הקריאה
+    var wanted = !narrow.matches || back || below > 0 || document.activeElement === up;
+    up.classList.toggle("is-on", y > H * .9 && !typing && wanted);
+    open.classList.toggle("is-above", !narrow.matches && up.classList.contains("is-on"));   // במחשב כפתור הנגישות עולה ומפנה מקום
     open.classList.toggle("is-aside", !!typing);
-    open.classList.toggle("is-end", narrow.matches && below > 0);
+    [up, open].forEach(function (b) { b.classList.toggle("is-end", narrow.matches && below > 0); });
     [up, open].forEach(function (b) { b.style.setProperty("--lift", below + "px"); });
     up.style.setProperty("--read", all > 0 ? Math.min(1, y / all).toFixed(3) : 0);
   }

@@ -237,35 +237,28 @@ p { max-width: 34em; text-wrap: pretty; }
 .hero__courses { display: none; }
 
 /* =========================================================
-   פתיחה בנייד ובטאבלט, כמו פוסטר: NOA גדול שנמוג אל הרקע, ומתחתיו כותרת, משפט וכפתור אחד, הכול במרכז.
-   התמונות בצורת ה-O עולות מתחת, נקיות מטקסט, ונפתחות לכל הרוחב בגלילה (--g)
+   פתיחה בנייד ובטאבלט: אותה מילה כמו במחשב, גבוהה וכמעט לכל הרוחב, ומתחתיה כותרת, משפט וכפתור במרכז.
+   הגובה של המילה הוא מה שנשאר מהמסך אחרי הטקסט, כך שהכול נראה בלי לגלול
    ========================================================= */
+.hero__letters--tall { display: none; }
 @media (max-width: 959px) {
   .hero {
     --box: min(calc(var(--full) - 2 * var(--edge) - 2.5rem), 30rem);                    /* רוחב הכותרת והכפתור */
-    --w: calc(var(--full) * 1.16); --wl: calc(var(--full) * .5 - var(--w) * .5032);     /* קצת יותר רחב מהמסך: N ו-A נחתכות מעט בקצוות */
-    --oh: calc(var(--w) * .46); --wt: calc(var(--head) + .25rem);
-    --card: calc(var(--full) * 1.03); --o: .13; --gap-x: calc(.5rem + (var(--full) * var(--o) - .5rem) * (1 - var(--g, 0)));
+    --w: calc(var(--full) * 1.1); --wl: calc(var(--full) * .5 - var(--w) * .52);        /* ה-O במרכז, ו-N ו-A נחתכות מעט בקצוות */
+    --oh: clamp(calc(var(--full) * .5), calc(var(--svh) - var(--head) - 13.75rem - var(--box) * .25), calc(var(--full) * 1.04));
   }
-  .hero__stage { padding: calc(var(--wt) + var(--oh) * .93) var(--edge) calc(var(--card) + 2.25rem); }
-  .hero__o { display: block; }
-  .hero__letters { transform: translateY(calc(var(--drift, 0) * var(--oh) * .35)); -webkit-mask-image: linear-gradient(#000 24%, transparent 94%); mask-image: linear-gradient(#000 24%, transparent 94%); }
-  .hero__ink { fill: #DDB09F; }
-  .hero__o { animation-delay: .15s; }
+  .hero__stage { padding: calc(var(--wt) + var(--oh)) var(--edge) 2.5rem; }
+  .hero__letters { display: none; }
+  .hero__letters--tall { display: block; }
+  .hero__photo { will-change: transform; }   /* חובה, כמו במחשב: שומר על הפינות העגולות של ה-O בזמן הטעינה */
+  .hero__photo img { width: calc(var(--oh) * .885); }
 
-  .hero__text { width: var(--box); margin-inline: auto; padding-top: 0; text-align: center; }
-  .hero__text > p { max-width: none; margin-top: 1rem; font-size: calc(var(--box) * .056); font-weight: 400; white-space: nowrap; }
-  .hero__actions { margin-top: 1.5rem; }
+  .hero__text { width: var(--box); margin-inline: auto; padding-top: 1.75rem; text-align: center; }
+  .hero__text > p { max-width: none; margin-top: .875rem; font-size: calc(var(--box) * .056); font-weight: 400; white-space: nowrap; }
+  .hero__actions { margin-top: 1.375rem; }
   .hero__actions .btn { flex: 1 1 100%; min-height: 3.75rem; font-size: clamp(1.0625rem, calc(var(--box) * .062), 1.375rem); }
-
-  .hero__photo { top: auto; height: var(--card); clip-path: inset(0 var(--gap-x) round calc(2rem + (var(--full) * (.5 - var(--o)) - 2rem) * (1 - var(--g, 0)))); animation: rise 1s .45s var(--out) backwards; }
-  .hero__photo img { inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 50% 40%; transform: none; }
-  .hero__photo::before, .hero__photo::after { content: none; }
-  .hero__shine { left: 0; top: 0; width: 100%; height: 34%; }
-  .hero__pause { left: 0; top: auto; bottom: 0; width: 100%; height: var(--card); padding: 0 0 1.25rem; place-items: end center; border-radius: 0; }
 }
-@media (min-width: 760px) and (max-width: 959px) { .hero { --card: calc(var(--full) * .84); --o: .23; } }
-@keyframes rise { from { opacity: 0; transform: translateY(3rem); } }
+@media (max-width: 959px) and (max-height: 560px) { .hero__letters { display: block; } .hero__letters--tall { display: none; } }   /* מסך נמוך: האותיות בפרופורציה המקורית */
 
 /* =========================================================
    הקורסים: בחירה למעלה, ומתחתיה קורס אחד במבנה קבוע
@@ -691,8 +684,8 @@ html:not(.js) .preview { display: none; }
 /* טלפון שוכב */
 @media (max-width: 959px) and (max-height: 500px) and (orientation: landscape) {
   /* המילה בצד אחד והטקסט בצד השני, כמו במחשב */
-  .hero { --box: 36vw; --w: calc(var(--full) * 0.52); --wl: calc(var(--edge) - var(--w) * .0129); --wt: calc(var(--head) + .5rem); --oh: calc(var(--svh) - var(--head) - 2.5rem); --card: 70vh; --o: .25; }
-  .hero__stage { padding: calc(var(--head) + 1rem) var(--edge) calc(var(--card) + 1rem); }
+  .hero { --box: 36vw; --w: calc(var(--full) * 0.52); --wl: calc(var(--edge) - var(--w) * .0129); --wt: calc(var(--head) + .5rem); --oh: calc(var(--svh) - var(--head) - 2.5rem); }
+  .hero__stage { padding: calc(var(--head) + 1rem) var(--edge) 0; }
   .hero__text { min-height: calc(var(--svh) - var(--head) - 2.5rem); margin-inline: 0; text-align: start; }
   .hero__text > p { font-size: 1rem; white-space: normal; }
   .hero__actions .btn { min-height: 3.25rem; }
@@ -887,7 +880,7 @@ html:not(.js) .preview { display: none; }
   box-shadow: inset 0 1px 1px rgb(255 255 255 / .8), 0 .25rem 1rem rgb(94 53 40 / .14);
 }
 .to-top { opacity: 0; visibility: hidden; transform: translateY(calc(var(--lift, 0px) * -1 + 1rem)) scale(.9); transition: opacity .3s, visibility .3s, transform .35s var(--out), background-color .25s, color .25s; }
-.to-top.is-on { opacity: 1; visibility: visible; transform: translateY(calc(var(--lift, 0px) * -1)); }
+.to-top.is-on { opacity: 1; visibility: visible; transform: translateY(calc(var(--lift, 0px) * -1 - var(--up, 0rem))); }
 .to-top svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .to-top__track { stroke: rgb(125 78 63 / .18); stroke-width: 1.8; }
 .to-top__ring { stroke-width: 2.4; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--read, 0)); transform: rotate(-90deg); transform-origin: center; }
@@ -900,11 +893,13 @@ html:not(.js) .preview { display: none; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .to-top, .a11y-open { background: rgb(255 255 255 / .92); } }
 @media (prefers-reduced-transparency: reduce) { .to-top, .a11y-open { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; } }
 @media (min-width: 960px) { .to-top, .a11y-open { left: 1.5rem; bottom: 1.5rem; } }
-/* בנייד: ליד הטופס הכפתור זז לקצה המסך ולא מסתיר שדות, ובסוף הדף הוא עומד ליד החץ */
+/* בנייד: הנגישות קבועה בשורה אחת עם "השאירי פרטים", והחץ מעליה. ליד הטופס היא זזה לקצה המסך ולא מסתירה שדות, ובסוף הדף השניים זה ליד זה */
 @media (max-width: 959px) {
   .a11y-open.is-aside:not(:focus-visible) { --beside: -2.375rem; }
-  .a11y-open.is-end { --above: 0rem; --beside: 3.5rem; }
-  .js .sticky { inset-inline: 1.25rem 4.75rem; }   /* מקום לכפתור החזרה למעלה, באותה שורה */
+  .a11y-open.is-end { --beside: 3.5rem; }
+  .to-top { --up: 3.5rem; }
+  .to-top.is-end { --up: 0rem; }
+  .js .sticky { inset-inline: 1.25rem 4.75rem; }   /* מקום לכפתור הנגישות, באותה שורה */
 }
 
 /* ---------- תפריט נגישות: רשימה שקטה של מתגים ---------- */

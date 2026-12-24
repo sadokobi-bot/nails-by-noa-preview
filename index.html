@@ -233,25 +233,25 @@
       </div>
     </section>
 
-    <!-- נועה. להחלפת התמונה: לשמור תמונה חדשה בתיקיית images, ולעדכן כאן את src, המידות וה-alt -->
+    <!-- נועה. להחלפת התמונה: לשמור תמונה לאורך (לפחות 1100 על 1770) בתיקיית images, ולעדכן כאן src, srcset, מידות ו-alt.
+         הצורה והחיתוך אוטומטיים. אם הפנים לא במקום, משנים את --focus: רוחב ואז גובה של הנקודה שחייבת להיראות -->
     <section class="about" id="about" aria-labelledby="about-title">
-      <figure class="about__photo">
-        <img src="images/noa-730.webp" srcset="images/noa-730.webp 730w, images/noa-1100.webp 1100w" sizes="(min-width: 960px) 28rem, (min-width: 760px) 40vw, 92vw" width="1100" height="1187" loading="lazy" decoding="async" alt="נועה סעדו ברחוב, בז'קט בצבע ניוד, מחזיקה מטרייה שחורה">
-      </figure>
-      <div class="about__text">
-        <h2 id="about-title">קצת עליי</h2>
-        <p class="about__start">הכל התחיל בגיל 13, בסלון של הבית.</p>
-        <p class="lead">אני נועה, בת 20. התחלתי לעשות ציפורניים הרבה לפני שידעתי שזה יהיה המקצוע שלי.</p>
-        <p class="about__more">הייתי חוזרת מבית הספר ומתחילה לקבל לקוחות בסלון. עם השנים זה הפך לעסק של ממש, עם לקוחות קבועות, יומן מלא ורשימת המתנה ארוכה.</p>
-        <p class="about__more">אחרי שבע שנים של עבודה ולמידה, החלטתי להעביר הלאה את הידע והניסיון שצברתי.</p>
-        <p class="about__goal">חשוב לי שתצאי מהקורס עם טכניקה טובה, ידע מקצועי וביטחון לבנות את הדרך שלך בתחום.</p>
-        <!-- הספרות מתגלגלות עד המספר שכתוב כאן. לשינוי מספיק לעדכן את המספר -->
-        <ul class="stats" id="stats">
-          <li><strong>7+</strong><span>שנות ניסיון</span></li>
-          <li><strong>13</strong><span>הגיל שבו התחלתי</span></li>
-          <li><strong>100%</strong><span>אהבה למקצוע</span></li>
-        </ul>
+      <div class="about__head">
+        <p class="about__hello">נעים להכיר, אני נועה.</p>
+        <h2 id="about-title">בגיל 13, סלון הבית הפך לסטודיו הראשון שלי.</h2>
       </div>
+      <figure class="about__photo" style="--focus: 50% 40%">
+        <img src="images/noa-portrait-680.webp" srcset="images/noa-portrait-680.webp 680w, images/noa-portrait-1100.webp 1100w" sizes="(min-width: 960px) min(34vw, 26rem), (min-width: 760px) 40vw, 58vw" width="1100" height="1773" loading="lazy" decoding="async" alt="נועה סעדו ברחוב, בז'קט בצבע ניוד, מחזיקה מטרייה שחורה ותיק לבן">
+      </figure>
+      <ul class="about__facts">
+        <li><strong>7</strong> <span>שנות ניסיון מעשי</span></li>
+        <li><strong>13</strong> <span>הגיל שבו הכל התחיל</span></li>
+      </ul>
+      <div class="about__story">
+        <p>בכל יום אחרי בית הספר הייתי חוזרת הביתה ומקבלת לקוחות. מה שהתחיל מאהבה לציפורניים הפך עם השנים לעסק עם לקוחות קבועות, יומן מלא ורשימת המתנה ארוכה.</p>
+        <p>היום, בגיל 20, אחרי שבע שנים של עבודה, למידה והתנסות, אני מעבירה הלאה את הידע והניסיון שצברתי.</p>
+      </div>
+      <p class="about__goal">חשוב לי שתצאי מהקורס לא רק עם טכניקה טובה וידע מקצועי, אלא גם עם הביטחון לבנות את הדרך שלך בתחום.</p>
     </section>
 
     <section class="quote" id="quote">

@@ -337,25 +337,25 @@
     }, { threshold: [0, .55] }).observe(quote);
   } else quote.classList.add("is-playing");
 
-  /* ---------- המספרים ב"קצת עליי" ---------- */
+  /* ---------- המספרים ליד התמונה של נועה ---------- */
   // כל ספרה היא סליל שמתגלגל עד המספר שכתוב ב-HTML. קורא מסך מקבל את המספר עצמו
-  var stats = $("#stats");
+  var stats = $(".about__facts");
   if (!calm.matches && "IntersectionObserver" in window) {
     var reels = 0;
     var buildReels = function () {
-      all("#stats strong").forEach(function (box) {
+      all(".about__facts strong").forEach(function (box) {
         var value = box.textContent, roll = document.createElement("span"), said = document.createElement("span");
         roll.className = "roll"; roll.setAttribute("aria-hidden", "true");
         said.className = "sr"; said.textContent = value;
         value.split("").forEach(function (c) {
-          var el = document.createElement("span"), wait = .15 + reels * .16;
+          var el = document.createElement("span"), wait = .1 + reels * .12;
           if (/\d/.test(c)) {
-            var steps = 10 + (reels % 2) * 10 + Number(c);
+            var steps = 10 + Number(c);
             el.className = "roll__reel";
             for (var i = 0; i <= steps; i++) { var d = document.createElement("span"); d.textContent = i % 10; el.appendChild(d); }
             el.style.setProperty("--y", (-steps * 1.2) + "em");
             el.style.setProperty("--w", digitWidth(box, c) + "em");
-            el.style.setProperty("--t", (1.7 + reels * .12).toFixed(2) + "s");
+            el.style.setProperty("--t", (1.3 + reels * .15).toFixed(2) + "s");
             reels++;
           } else { el.className = "roll__sign"; el.textContent = c; wait += 1.1; }
           el.style.setProperty("--wait", wait.toFixed(2) + "s");
@@ -384,7 +384,7 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildReels); else buildReels();
   }
 
-  /* ---------- נייד: החלקה לצדדים, ופתיחת הסיפור ---------- */
+  /* ---------- נייד: החלקה לצדדים ---------- */
   // חיצים ליד הכותרת, למי שלא מחליקה באצבע. מוצגים רק במסך צר
   function slideNav(list, host, name) {
     var nav = document.createElement("div");
@@ -563,22 +563,9 @@
     });
   }
 
-  var story = document.createElement("button"), about = $("#about");
-  story.type = "button";
-  story.className = "btn btn--line btn--small about__open";
-  story.innerHTML = "<span></span>";
-  function setStory(on) {
-    about.classList.toggle("is-open", on);
-    story.setAttribute("aria-expanded", String(on));
-    story.firstChild.textContent = on ? "לסגור את הסיפור" : "לקרוא את כל הסיפור";
-  }
-  story.addEventListener("click", function () { setStory(!about.classList.contains("is-open")); });
-  setStory(false);
-  $(".about__goal").before(story);
-
   if (!("IntersectionObserver" in window)) {
     all(".steps li").forEach(function (li) { li.classList.add("is-done"); });
-    ["#about", ".works", ".contact"].forEach(function (s) { $(s).classList.add("is-in"); });
+    all(".about > *, .works, .contact").forEach(function (el) { el.classList.add("is-in"); });
     $("#course-tabs").classList.add("is-open");
     return;
   }
@@ -594,8 +581,8 @@
 
   // התמונה שלו מתחילה מוסתרת, והדפדפן היה מעכב את הטעינה. לכן טוענים אותה מיד אחרי הדף
   window.addEventListener("load", function () { $("#about img").loading = "eager"; });
-  // הסיפור של נועה נכנס פעם אחת, כשמגיעים אליו (או כשכבר עברו אותו)
-  var scenes = [$("#about"), $(".works"), $(".contact")];
+  // כל חלק בסיפור של נועה נכנס פעם אחת, כשמגיעים אליו (או כשכבר עברו אותו)
+  var scenes = all(".about > *, .works, .contact");
   if (calm.matches) scenes.forEach(function (el) { el.classList.add("is-in"); });
   else once(scenes, { rootMargin: "100000px 0px -22% 0px" }, function (el) { el.classList.add("is-in"); });
 

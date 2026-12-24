@@ -703,7 +703,7 @@ html:not(.js) .preview { display: none; }
 .tab[aria-selected="true"] { flex-grow: 1.45; }
 .tab img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; transition: transform 1.2s var(--out); }
 .tab::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(to top, rgb(64 32 23 / .9), rgb(64 32 23 / .35) 45%, rgb(64 32 23 / .12)); transition: opacity .5s; }
-@media (max-width: 759px) { .courses { padding-top: 1.75rem; } .courses__lead { display: none; } .courses h2 { font-size: clamp(1.75rem, 8.2vw, 2rem); } .about { padding-block: 2.75rem; } .tabs { height: 14.5rem; } .tab::before { background: linear-gradient(to top, rgb(64 32 23 / .88), rgb(64 32 23 / .62) 22%, transparent 58%); } }
+@media (max-width: 759px) { .courses { padding-top: 1.75rem; } .courses__lead { display: none; } .courses h2 { font-size: clamp(1.75rem, 8.2vw, 2rem); } .about { padding-block: 2.75rem; } }
 .tab[aria-selected="true"]::before { background: linear-gradient(to top, rgb(64 32 23 / .82), transparent 60%); }
 .tab::after { content: none; }
 .tab > span { position: relative; z-index: 2; padding: .875rem clamp(.375rem, 2vw, .75rem); }
@@ -863,7 +863,7 @@ html:not(.js) .preview { display: none; }
 .fan__btn:active { scale: .92; }
 @media (hover: hover) { .fan__btn:hover, .is-fan .works__pause:hover { background: var(--brand); color: #fff; } .is-fan .works__grid li:not(.is-front) a:hover img { transform: none; } }
 @media (max-width: 759px) {
-  .is-fan .works__grid { --h: min(84vw, 22.75rem); margin-top: 1rem; }
+  .is-fan .works__grid { --h: min(98vw, 26rem); margin-top: 1rem; }
   .works.is-fan { padding-block: 2.5rem; }
   .is-fan .works__pause { width: 2.75rem; height: 2.75rem; }
   .fan__text { min-height: 3.375rem; }
@@ -984,3 +984,58 @@ html.a11y-still { scroll-behavior: auto; }
 .flyer__from { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 1.75rem; line-height: 1.35; opacity: calc(1 - var(--in, 0) * 1.6); }
 .flyer__from strong { display: block; color: var(--brand); font-size: clamp(1.125rem, 1.35vw, 1.5rem); font-weight: 800; }
 .hero__courses a.is-flying > * { opacity: 0; }
+
+/* =========================================================
+   הקורסים בנייד: חפיסת תמונות גדולות שמחליקים באצבע, ומתחתיה הפרטים בלי קופסאות
+   ========================================================= */
+.deck-dots { display: none; }
+@media (max-width: 759px) {
+  .courses { overflow: clip; padding-bottom: 2.25rem; }
+  .tabs {
+    gap: .75rem; height: clamp(18rem, 56vh, 25rem); height: clamp(18rem, 56svh, 25rem); margin-inline: calc(var(--side) * -1); padding-inline: var(--side);
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs .tab, .tabs .tab[aria-selected="true"] {
+    flex: 0 0 calc(100vw - 2 * var(--side) - 1.75rem); scroll-snap-align: center; scroll-snap-stop: always; border-radius: 2rem;
+    transform: scale(calc(1 - .07 * max(var(--x, 0), -1 * var(--x, 0)))); transform-origin: calc(50% + 50% * var(--x, 0)) 50%;
+  }
+  .tabs .tab img { inset: 0 -11%; width: 122%; max-width: none; transform: translateX(calc(var(--x, 0) * 8.5%)); transition: none; }
+  .tabs .tab::before, .tabs .tab[aria-selected="true"]::before { background: linear-gradient(to top, rgb(64 32 23 / .86), rgb(64 32 23 / .5) 24%, transparent 52%); }
+  :is(.a11y-size-1, .a11y-size-2, .a11y-space) .tabs .tab::before { background: linear-gradient(to top, rgb(64 32 23 / .9), rgb(64 32 23 / .66) 45%, transparent 78%); }
+  .tabs .tab > span { padding: 1.375rem 1.5rem; }
+  .tabs .tab strong, .tabs .tab[aria-selected="true"] strong { font-size: clamp(1.625rem, 7.6vw, 2rem); line-height: 1.1; }
+  .tabs .tab small { display: block; margin-top: .3125rem; font-size: 1.0625rem; line-height: 1.35; }
+
+  .deck-dots { display: flex; justify-content: center; gap: .4375rem; margin-top: 1rem; }
+  .deck-dots i { width: .5rem; height: .5rem; border-radius: 1rem; background: var(--nude-deep); opacity: .55; transition: width .45s var(--out), background-color .3s, opacity .3s; }
+  .deck-dots .is-on { width: 1.75rem; background: var(--brand); opacity: 1; }
+
+  /* הפרטים יושבים ישר על הדף. השם כבר כתוב בגדול על התמונה, ולכן הכותרת נשארת כאן רק לקוראי מסך */
+  .courses__panel { grid-template-columns: minmax(0, 1fr); margin-top: 1.125rem; }
+  .course { overflow: visible; border-radius: 0; background: none; }
+  .js .course h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .course__intro { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 0 0 2rem; }
+  .course__text { gap: 1.375rem; order: 0; padding: 0; }
+  .course__note { width: 100%; }
+  .facts { gap: 0; }
+  .facts div, .facts div:first-child { align-items: start; gap: .125rem; padding: .125rem 0 1.125rem; border-radius: 0; background: none; text-align: start; }
+  .facts div:nth-child(2) { padding-inline-start: 1.25rem; border-inline-start: 1px solid var(--nude-deep); }
+  .facts div:nth-child(-n + 2) { padding-bottom: .125rem; }
+  .facts div:nth-child(-n + 2) svg { display: none; }
+  .facts dt { align-items: start; color: var(--ink-soft); font-size: 1rem; }
+  .facts div:nth-child(-n + 2) dd { color: var(--brand); font-size: clamp(1.25rem, 5.9vw, 1.5rem); line-height: 1.2; }
+  .facts div:nth-child(n + 3) { flex-direction: row; align-items: start; justify-content: start; gap: .75rem; padding: .875rem 0; border-top: 1px solid var(--nude); text-align: start; }
+  .facts div:nth-child(3) { margin-top: 1.25rem; }
+  .facts div:nth-child(4) { padding-bottom: 0; }
+  .facts div:nth-child(n + 3) dt { flex: 0 0 6rem; align-items: center; gap: .5rem; line-height: 1.4; }
+  .facts div:nth-child(n + 3) dd { font-size: 1rem; font-weight: 600; line-height: 1.4; }
+  .course__text .btn { min-height: 3.75rem; }
+  .course__plan { margin-inline: calc(var(--side) * -1); padding: 2rem var(--side); background: var(--blush); }
+  .steps { --pull: var(--side); }
+
+  /* הציטוט: תמונה גבוהה יותר, שמתקרבת לאט עם הגלילה */
+  .quote { padding-top: 20rem; }
+  .quote__photo { height: 21rem; }
+  .quote__photo img { transform: translateY(calc((var(--view, .5) - .5) * 6%)) scale(calc(1.02 + .16 * var(--view, .5))); }
+}

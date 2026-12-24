@@ -186,8 +186,9 @@
       if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
     });
   }
-  function openCourse(i, focus) {
-    if (focus) tabs[i].focus();
+  function openCourse(i, focus, swiped) {
+    if (focus) tabs[i].focus({ preventScroll: narrow.matches });
+    if (!swiped) bring(i);
     if (i === open) return;
     var first = open < 0;
     open = i;
@@ -202,6 +203,32 @@
     if (onOpen) onOpen(courses[i]);
     markNav();
   }
+  // בנייד התמונות הן חפיסה שמחליקים באצבע. הקורס שבמרכז נפתח מתחתיה, והתמונה זזה קצת בתוך המסגרת
+  var deck = $("#course-tabs"), narrow = window.matchMedia("(max-width: 759px)"), aim = -1, dots = document.createElement("div");
+  dots.className = "deck-dots"; dots.setAttribute("aria-hidden", "true");
+  tabs.forEach(function () { dots.appendChild(document.createElement("i")); });
+  deck.after(dots);
+  function deckRange() { return deck.scrollWidth - deck.clientWidth; }
+  function bring(i) {
+    if (!narrow.matches) return;
+    var left = -deckRange() * i / (tabs.length - 1);
+    if (Math.abs(deck.scrollLeft - left) < 2) return;
+    aim = i;                               // בדרך לקורס השלישי לא פותחים את השני
+    deck.scrollTo({ left: left, behavior: open < 0 || calm.matches ? "instant" : "smooth" });
+  }
+  function onDeck() {
+    if (!narrow.matches) return;
+    var at = Math.abs(deck.scrollLeft) / (deckRange() || 1) * (tabs.length - 1), now = Math.round(at);
+    tabs.forEach(function (t, n) {
+      t.style.setProperty("--x", clamp(n - at, -1, 1).toFixed(3));
+      dots.children[n].classList.toggle("is-on", n === now);
+    });
+    if (aim >= 0) { if (Math.abs(at - aim) < .03) aim = -1; return; }
+    if (now !== open) openCourse(now, false, true);
+  }
+  deck.addEventListener("scroll", onDeck, { passive: true });
+  deck.addEventListener("touchstart", function () { aim = -1; }, { passive: true });
+  window.addEventListener("resize", function () { if (narrow.matches && width !== window.innerWidth) { var i = open; open = -1; bring(i); open = i; onDeck(); } });
   function indexOf(hash) { return courses.map(function (c) { return "#" + c.id; }).indexOf(hash); }
 
   $("#course-tabs").setAttribute("role", "tablist");
@@ -230,6 +257,7 @@
     a.addEventListener("click", function (e) { if (goToCourse(a.hash, a.parentNode === strip ? a : null)) e.preventDefault(); });
   });
   openCourse(Math.max(0, indexOf(location.hash)));
+  onDeck();
   if (indexOf(location.hash) >= 0) window.addEventListener("load", function () { $("#courses").scrollIntoView(); });
 
   /* ---------- מחוון הצבע ---------- */

@@ -440,7 +440,7 @@
   (function () {
     var box = $("#works"), list = $(".works__grid"), cards = Array.prototype.slice.call(list.children), n = cards.length;
     var stop = $("#works-pause"), label = $("#fan-text"), name = label.children[0], kind = label.children[1];
-    var pos = 3, to = 3, speed = 0, open = 0, raf = 0, last = 0, front = -1;     // pos: איזו עבודה במרכז, גם באמצע הדרך
+    var pos = phone.matches ? 8 : 3, to = pos, speed = 0, open = 0, raf = 0, last = 0, front = -1;     // pos: איזו עבודה במרכז, גם באמצע הדרך. בנייד לא פותחים בזו שכבר מופיעה בציטוט שמעל
     var SIDE = .75;                                                           // גודל התמונות שבצד, ביחס לזו שבמרכז
     var w = 0, gap = 0, bend = 1, away = true, held = false, over = false, halted = false, wait = 0;
 

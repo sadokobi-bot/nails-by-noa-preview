@@ -78,18 +78,12 @@
           </g>
           <g fill="url(#grain)"><use class="hero__n" href="#letter-n"/><use class="hero__o" href="#letter-o"/><use class="hero__a" href="#letter-a"/></g>
         </svg>
-        <!-- אותן אותיות לנייד, מוארכות. נוצרו מהקווים שלמעלה, רק הגזעים ארוכים יותר -->
-        <svg class="hero__letters hero__letters--tall" viewBox="0 0 1552 1248" preserveAspectRatio="none" aria-hidden="true">
-          <defs><linearGradient id="fade-tall" gradientUnits="userSpaceOnUse" x1="160" y1="0" x2="1392" y2="1248"><stop offset="0" stop-color="#E1BAB0"/><stop offset=".5" stop-color="#EACFC7"/><stop offset="1" stop-color="#F1DFD6"/></linearGradient></defs>
-          <g fill="url(#fade-tall)"><path id="tall-n" class="hero__n" d="M316 17C315 11 311 8 306 8H31C24 8 20 12 20 19V1230C20 1237 24 1241 31 1241H188C195 1241 199 1237 199 1230L182 209C182 202 185 199 190 199H193C199 199 202 202 203 209L262 1232C263 1238 266 1241 272 1241H548C555 1241 558 1237 558 1230V18C558 11 555 8 548 8H390C383 8 379 11 379 18L396 1040C396 1047 393 1050 388 1050H384C380 1050 377 1047 376 1040Z"/><path id="tall-a" class="hero__a" d="M1352 1237C1352 1240 1354 1241 1357 1241H1536C1540 1241 1542 1239 1542 1235L1454 26C1452 14 1445 8 1433 8H1156C1143 8 1136 14 1134 26L1046 1235C1046 1239 1047 1241 1050 1241H1231C1234 1241 1235 1240 1235 1237L1255 1053H1333ZM1322 928H1266L1280 184C1281 170 1286 163 1293 163H1295C1303 163 1307 170 1308 184Z"/></g>
-          <g fill="url(#grain)"><use class="hero__n" href="#tall-n"/><use class="hero__a" href="#tall-a"/></g>
-        </svg>
 
         <!-- התמונה הראשונה כאן. השאר נטענות אחריה ומתחלפות באות O, לפי הסדר ב-data-slides -->
         <div class="hero__photo" data-slides="hero-burgundy:700,1195 hero-nude:700,1100,1440 hero-navy:700,1100,1440 hero-gel:700,1100,1440 hero-dots:700,1100,1440">
           <img src="images/french-almond-1100.webp"
                srcset="images/french-almond-700.webp 700w, images/french-almond-1100.webp 1100w, images/french-almond-1440.webp 1440w"
-               sizes="100vw" width="1440" height="1920" fetchpriority="high"
+               sizes="(max-width: 959px) 60vw, 100vw" width="1440" height="1920" fetchpriority="high"
                alt="ציפורני שקד ארוכות בפרנץ' לבן, עבודה שלי">
           <span class="hero__shine" aria-hidden="true"></span>
         </div>

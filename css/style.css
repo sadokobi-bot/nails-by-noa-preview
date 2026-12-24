@@ -237,28 +237,26 @@ p { max-width: 34em; text-wrap: pretty; }
 .hero__courses { display: none; }
 
 /* =========================================================
-   פתיחה בנייד ובטאבלט: אותה מילה כמו במחשב, גבוהה וכמעט לכל הרוחב, ומתחתיה כותרת, משפט וכפתור במרכז.
-   הגובה של המילה הוא מה שנשאר מהמסך אחרי הטקסט, כך שהכול נראה בלי לגלול
+   פתיחה בנייד ובטאבלט: כמו במחשב. NOA שלמה בפרופורציה הטבעית שלה, והכותרת, המשפט והכפתור מיושרים בדיוק לרוחב שלה.
+   מתחת לכפתור מתחילות תמונות הקורסים, ולכן הפתיחה קצרה ולא ממלאת את כל המסך
    ========================================================= */
-.hero__letters--tall { display: none; }
 @media (max-width: 959px) {
   .hero {
-    --box: min(calc(var(--full) - 2 * var(--edge) - 2.5rem), 30rem);                    /* רוחב הכותרת והכפתור */
-    --w: calc(var(--full) * 1.1); --wl: calc(var(--full) * .5 - var(--w) * .52);        /* ה-O במרכז, ו-N ו-A נחתכות מעט בקצוות */
-    --oh: clamp(calc(var(--full) * .5), calc(var(--svh) - var(--head) - 13.75rem - var(--box) * .25), calc(var(--full) * 1.04));
+    --box: min(calc(var(--full) - 2 * var(--edge)), calc(var(--svh) * .82));            /* רוחב הגוש. במסך נמוך הוא צר יותר, כדי שהכפתור ייראה מיד */
+    --w: calc(var(--box) * 1.0197); --wl: calc((var(--full) - var(--box)) / 2 - var(--w) * .0129);   /* הקצוות של N ו-A יושבים על קצות הכותרת */
+    --wt: calc(var(--head) + clamp(.5rem, 2.4vh, 1.5rem));
+    --oh: clamp(calc(var(--w) * .4691), calc(var(--svh) - 31rem), calc(var(--w) * .54));
   }
-  .hero__stage { padding: calc(var(--wt) + var(--oh)) var(--edge) 2.5rem; }
-  .hero__letters { display: none; }
-  .hero__letters--tall { display: block; }
+  .hero__stage { padding: calc(var(--wt) + var(--oh)) var(--edge) 1rem; }
   .hero__photo { will-change: transform; }   /* חובה, כמו במחשב: שומר על הפינות העגולות של ה-O בזמן הטעינה */
-  .hero__photo img { width: calc(var(--oh) * .885); }
 
-  .hero__text { width: var(--box); margin-inline: auto; padding-top: 1.75rem; text-align: center; }
-  .hero__text > p { max-width: none; margin-top: .875rem; font-size: calc(var(--box) * .056); font-weight: 400; white-space: nowrap; }
-  .hero__actions { margin-top: 1.375rem; }
-  .hero__actions .btn { flex: 1 1 100%; min-height: 3.75rem; font-size: clamp(1.0625rem, calc(var(--box) * .062), 1.375rem); }
+  .hero__text { width: var(--box); margin-inline: auto; padding-top: clamp(1.5rem, 4.2vh, 2.25rem); text-align: center; }
+  .hero__text > p { max-width: none; margin-top: clamp(.75rem, 2.2vh, 1.125rem); font-size: clamp(1rem, calc(var(--box) * .054), 1.625rem); font-weight: 400; white-space: nowrap; }
+  .hero__actions { margin-top: clamp(1.125rem, 3vh, 1.625rem); }
+  .hero__actions .btn { flex: 1 1 100%; min-height: 3.75rem; font-size: clamp(1.125rem, calc(var(--box) * .054), 1.5rem); }
+  .hero__actions .btn--go { justify-content: space-between; padding-inline: 1.75rem .5rem; }
+  .hero__actions .btn--go svg { width: 2.75rem; padding: .6875rem; border-radius: 50%; background: rgb(255 255 255 / .16); }
 }
-@media (max-width: 959px) and (max-height: 560px) { .hero__letters { display: block; } .hero__letters--tall { display: none; } }   /* מסך נמוך: האותיות בפרופורציה המקורית */
 
 /* =========================================================
    הקורסים: בחירה למעלה, ומתחתיה קורס אחד במבנה קבוע
@@ -705,7 +703,7 @@ html:not(.js) .preview { display: none; }
 .tab[aria-selected="true"] { flex-grow: 1.45; }
 .tab img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; transition: transform 1.2s var(--out); }
 .tab::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(to top, rgb(64 32 23 / .9), rgb(64 32 23 / .35) 45%, rgb(64 32 23 / .12)); transition: opacity .5s; }
-@media (max-width: 759px) { .courses { padding-top: 2.25rem; } .about { padding-block: 2.75rem; } .tabs { height: 14.5rem; } .tab::before { background: linear-gradient(to top, rgb(64 32 23 / .88), rgb(64 32 23 / .62) 22%, transparent 58%); } }
+@media (max-width: 759px) { .courses { padding-top: 1.75rem; } .courses__lead { display: none; } .courses h2 { font-size: clamp(1.75rem, 8.2vw, 2rem); } .about { padding-block: 2.75rem; } .tabs { height: 14.5rem; } .tab::before { background: linear-gradient(to top, rgb(64 32 23 / .88), rgb(64 32 23 / .62) 22%, transparent 58%); } }
 .tab[aria-selected="true"]::before { background: linear-gradient(to top, rgb(64 32 23 / .82), transparent 60%); }
 .tab::after { content: none; }
 .tab > span { position: relative; z-index: 2; padding: .875rem clamp(.375rem, 2vw, .75rem); }
@@ -942,6 +940,7 @@ html.a11y-contrast { --brand: #4A2214; --nude-text: #4A2214; --nude-deep: #7D4E3
 .a11y-font body, .a11y-font :is(button, input, textarea, h1, h2, h3, h4, h5) { font-family: Arial, "Arial Hebrew", sans-serif !important; }
 .a11y-space :is(main, .foot, .a11y) :is(p, li, dd, dt, label, small, legend, blockquote) { line-height: 1.95 !important; letter-spacing: .035em; word-spacing: .14em; }
 :is(.a11y-space, .a11y-font) .hero__text > p { white-space: normal; }
+@media (max-width: 959px) { :is(.a11y-size-1, .a11y-size-2) .hero__text > p { white-space: normal; } }
 .a11y-gray::after { content: ""; position: fixed; z-index: 50; inset: 0; pointer-events: none; -webkit-backdrop-filter: grayscale(1); backdrop-filter: grayscale(1); }
 .a11y-gray .a11y { filter: grayscale(1); }
 html.a11y-still { scroll-behavior: auto; }

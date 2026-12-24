@@ -1,0 +1,1166 @@
+/* =========================================================
+   Nails by Noa, דף נחיתה
+   צבעים, פונט ומידות מוגדרים בחלק הראשון. השאר לפי סדר הדף.
+
+   פונט: Discovery_Fs (פונטשוק), פונט מסחרי ברישיון אתרים של בעל האתר.
+   הקבצים בתיקיית fonts, ונטענים משם בכל מכשיר.
+   ========================================================= */
+@font-face { font-family: "Discovery"; font-weight: 200; font-display: swap; src: url("../fonts/Discovery_Fs-Extralight.woff2") format("woff2"); }
+@font-face { font-family: "Discovery"; font-weight: 300; font-display: swap; src: url("../fonts/Discovery_Fs-Light.woff2") format("woff2"); }
+@font-face { font-family: "Discovery"; font-weight: 400; font-display: swap; src: url("../fonts/Discovery_Fs-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Discovery"; font-weight: 600; font-display: swap; src: url("../fonts/Discovery_Fs-Demibold.woff2") format("woff2"); }
+@font-face { font-family: "Discovery"; font-weight: 800; font-display: swap; src: url("../fonts/Discovery_Fs-Black.woff2") format("woff2"); }
+
+:root {
+  --paper: #FFFFFF;
+  --shell: #FBF5F2;
+  --nude: #E6CABE;
+  --brand: #7D4E3F;       /* אותו גוון של NOA, כהה: כותרת הפתיחה, לוגו, תפריט וכפתורים */
+  --blush: #F7ECE6;       /* רקע הסרגל הצף */
+  --nude-deep: #BF8D7C;
+  --nude-text: #A46C5A;   /* ניוד עמוק כהה יותר, לספרות על רקע לבן */
+  --taupe: #857266;
+  --taupe-dark: #5E4F46;
+  --ink: #262220;
+  --ink-soft: #4A423E;
+  --alert: #8A4B42;
+
+
+  --edge: clamp(1.25rem, 5vw, 5rem);                          /* שוליים בראש הדף */
+  --hero-edge: var(--edge);                                   /* שוליים בפתיחה ובסרגל. במחשב צרים יותר, ראו בהמשך */
+  --side: max(var(--edge), calc((100vw - 80rem) / 2));        /* שוליים בשאר הדף. במסך רחב התוכן לא נמתח */
+  --gap: clamp(3.5rem, 8vw, 7.5rem);
+
+  /* בטלפון שורת הכתובת נעלמת בגלילה. svh הוא המסך כשהיא מוצגת, lvh כשהיא מוסתרת */
+  --svh: 100vh; --lvh: 100vh;
+
+  --giant: clamp(2.25rem, 4.6vw, 4.25rem);
+  --lead: clamp(1.1875rem, 1.55vw, 1.4375rem);
+
+  /* כל התנועות בדף באותו קצב: משיכת מכחול מהבסיס אל הקצה */
+  --brush: cubic-bezier(.65, 0, .2, 1);
+  --out: cubic-bezier(.2, .7, .2, 1);
+}
+
+@supports (height: 100svh) { :root { --svh: 100svh; --lvh: 100lvh; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 clamp(1.0625rem, 1.2vw, 1.1875rem)/1.65 "Discovery", "Assistant", "Arial Hebrew", Arial, sans-serif;
+}
+img, svg { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset { margin: 0; padding: 0; border: 0; }
+fieldset { min-width: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; }
+h1, h2 { font-weight: 800; line-height: 1.04; text-wrap: balance; }
+h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.35; }
+p { max-width: 34em; text-wrap: pretty; }
+.giant { color: var(--brand); font-size: var(--giant); letter-spacing: -.01em; }
+.lead { font-size: var(--lead); font-weight: 300; line-height: 1.45; }
+.small { font-size: .9375rem; line-height: 1.5; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+.skip { position: absolute; inset-inline-start: 1rem; top: -5rem; z-index: 20; padding: .75rem 1.25rem; background: var(--ink); color: #fff; }
+.skip:focus { top: 1rem; }
+
+/* כפתורים: בריחוף הצבע נמרח מלמטה למעלה */
+.btn { text-align: center; line-height: 1.3;
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3.75rem; padding: .5rem 2.25rem;
+  border: 0; border-radius: 2rem; background: var(--brand); color: #fff;
+  font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+  transition: color .3s, transform .2s var(--out);
+}
+.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--nude); transform: translateY(101%); transition: transform .4s var(--brush); }
+.btn:active { transform: scale(.97); }
+.btn--small { min-height: 2.75rem; padding: .25rem 1.5rem; font-size: 1rem; }
+.btn--wide { width: 100%; }
+.btn--light { background: #fff; color: var(--ink); }
+@media (hover: hover) {
+  .btn:hover { color: var(--ink); }
+  .top .btn:hover, .form .btn:hover { color: #fff; }
+  .top .btn::before, .form .btn::before { background: var(--ink); }
+  .btn:hover::before { transform: none; }
+}
+/* הכפתור הראשי: חץ בעיגול, שמחליק קדימה במעבר עכבר */
+.btn--go { gap: .5rem; }
+.btn--go svg { flex: none; width: 1.125rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .45s var(--out), background-color .35s, color .35s; }
+.btn--go path { transition: transform .45s var(--out); }
+@media (hover: hover) {
+  .btn--go:hover { color: #fff; }
+  .btn--go::before { background: #6A3F32; }
+  .btn--go:hover svg { transform: translateX(-.375rem); }
+}
+.btn--line { background: transparent; color: var(--brand); box-shadow: inset 0 0 0 2px var(--brand); }
+
+/* כותרת עליונה: שורה שקטה ושקופה בראש הדף. בגלילה היא מתכווצת למלבן צף ודק מזכוכית חלבית, שמטשטשת את מה שעובר מתחתיה */
+.top {
+  --pad: max(var(--hero-edge), calc((100vw - 120rem) / 2));     /* אותם קווים של תוכן הפתיחה, גם במסך רחב מאוד */
+  --in: max(.75rem, (100vw - 62rem) / 2);                       /* המרחק של המלבן הצף מקצה המסך */
+  --shift: calc(var(--in) + 1.125rem - var(--pad));
+  position: sticky; top: 0; z-index: 10; height: 4rem; transition: transform .5s var(--out);
+  display: flex; align-items: center; gap: 2rem; padding: 0 var(--pad); color: #6A4A3E;
+}
+.top__bar { position: absolute; inset: 0; z-index: -1; border-radius: 0; background: transparent; transition: inset .55s var(--out), border-radius .55s var(--out), background-color .4s, box-shadow .55s; }
+.top__logo, .top__nav, .top .btn { transition: transform .55s var(--out); }
+.top.is-floating { transform: translateY(.625rem); }
+.top.is-floating .top__logo { transform: translateX(calc(var(--shift) * -1)); }
+.top.is-floating :is(.top__nav, .btn) { transform: translateX(var(--shift)); }
+.top.is-floating .btn:active { transform: translateX(var(--shift)) scale(.97); }
+.top.is-floating .top__bar {
+  inset: .1875rem var(--in); border-radius: 1.125rem; background: rgb(255 252 250 / .8);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .6), 0 .375rem 1.75rem rgb(94 53 40 / .1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+}
+/* דפדפן ישן, או מי שביקשה פחות שקיפות: רקע אטום */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .top.is-floating .top__bar { background: #FFFCFA; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .top.is-floating .top__bar { background: #FFFCFA; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+.top__logo { padding-block: .25rem; }
+.top__logo img { width: auto; height: 2.375rem; }
+.top__nav { display: flex; gap: 1.5rem; margin-inline-start: auto; }
+.top__nav .wide, .top__nav .short, .top .btn { display: none; }
+.top__nav a { position: relative; padding: .625rem 0; font-weight: 400; text-decoration: none; white-space: nowrap; transition: color .25s; }
+@media (max-width: 374px) { .top .top__nav { gap: .875rem; font-size: .9375rem; } }
+.top__nav a::after { content: ""; position: absolute; inset-inline: 0; bottom: .4375rem; height: 1.5px; border-radius: 1px; background: var(--nude-deep); transform: scaleX(0); transition: transform .35s var(--out); }
+.top__nav a:hover, .top__nav a[aria-current] { color: #3F2018; }
+.top__nav a[aria-current]::after { transform: none; }
+
+/* =========================================================
+   פתיחה: המילה NOA, והתמונות מתחלפות בתוך האות O.
+   --w הוא רוחב המילה, ו---wl / --wt הם המקום שלה על הבמה.
+   ========================================================= */
+/* --full הוא רוחב הדף בלי פס הגלילה. ב-100vw הוא נכלל, ואז הכותרת והאותיות חורגות מהשוליים */
+@supports (width: 1cqw) { .hero { container-type: inline-size; } }
+.hero {
+  --full: 100vw;
+  --head: 4rem;
+  --w: var(--full);
+  --wl: calc(calc(var(--full) * 0.5) - var(--w) * .52);
+  --wt: calc(var(--head) + .25rem);
+  --oh: calc(var(--w) * .4691);
+  --ry: calc(var(--w) * .11);
+  --ol: calc(var(--wl) + var(--w) * .3853);
+  --ow: calc(var(--w) * .2693);
+  margin-top: calc(var(--head) * -1);
+}
+@supports (width: 1cqw) { .hero { --full: 100cqw; } }
+.hero__stage { position: relative; overflow: hidden; background: linear-gradient(to bottom, #FBF5F1, var(--blush)); padding: calc(var(--wt) + var(--oh)) var(--edge) 3.5rem; }
+.hero__letters { position: absolute; left: var(--wl); top: var(--wt); width: var(--w); height: var(--oh); max-width: none; overflow: visible; will-change: transform; }   /* will-change חובה: בלעדיו כרום בטלפון מצייר את האותיות לא במקום בטעינה הראשונה */
+.hero__photo {
+  position: absolute; inset: 0;
+  clip-path: inset(var(--wt) calc(100% - var(--ol) - var(--ow)) calc(100% - var(--wt) - var(--oh)) var(--ol) round calc(var(--ow) * .5) / var(--ry));
+}
+/* נקודת המיקוד בתמונה (50%, 43%) יושבת במרכז האות */
+.hero__photo img {
+  position: absolute; max-width: none;
+  width: calc(var(--oh) * .9615); height: auto; aspect-ratio: 3 / 4;
+  left: calc(var(--ol) + var(--ow) / 2); top: calc(var(--wt) + var(--oh) / 2); transform: translate(-50%, -43%); transform-origin: 50% 43%;
+}
+/* כניסה: האותיות נמרחות מלמטה למעלה זו אחרי זו, ואז ברק אחד עובר על ה-O */
+.hero__o { display: none; }
+.hero__n, .hero__o, .hero__a { animation: brush .9s var(--brush) backwards; }
+.hero__a { animation-delay: .3s; }
+@keyframes brush { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+.hero__photo::after {
+  content: ""; position: absolute; inset: 0; background: var(--blush);
+  transform: scaleY(0); transform-origin: top; animation: polish 1.1s .15s var(--brush) backwards;
+}
+@keyframes polish { from { transform: none; } }
+.hero__photo::before {
+  content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; left: calc(var(--ol) - var(--ow)); width: calc(var(--ow) * .8);
+  background: linear-gradient(to right, transparent, rgb(255 255 255 / .5) 50%, transparent);
+  transform: translateX(-60%) skewX(-14deg); opacity: 0; animation: gloss 1.1s 1.15s ease-in-out;
+}
+@keyframes gloss { 0% { opacity: 1; transform: translateX(-60%) skewX(-14deg); } 100% { opacity: 1; transform: translateX(320%) skewX(-14deg); } }
+.hero__text > p, .hero__actions, .hero__courses { animation: enter .7s .55s var(--out) backwards; }
+.hero__text > p { animation-delay: .65s; }
+.hero__actions { animation-delay: .75s; }
+.hero__courses { animation-delay: .9s; }
+
+/* החלפת התמונות: הבאה נמרחת מלמטה למעלה בקצה רך, ופס ברק עובר יחד איתה */
+@property --m { syntax: "<percentage>"; inherits: false; initial-value: 130%; }
+.hero__photo img + img { visibility: hidden; }
+.hero__photo img.is-on { visibility: visible; }
+.hero__photo img.is-in {
+  z-index: 1; visibility: visible;
+  -webkit-mask-image: linear-gradient(to top, #000 calc(var(--m) - 30%), transparent var(--m));
+  mask-image: linear-gradient(to top, #000 calc(var(--m) - 30%), transparent var(--m));
+  animation: varnish 1.5s var(--brush) both, settle 2.6s var(--out) both;
+}
+@keyframes varnish { from { --m: 0%; opacity: 0; } 25% { opacity: 1; } to { --m: 130%; opacity: 1; } }
+@keyframes settle { from { scale: 1.1; } to { scale: 1; } }
+.hero__shine {
+  position: absolute; z-index: 2; left: var(--ol); top: var(--wt); width: var(--ow); height: calc(var(--oh) * .34);
+  background: linear-gradient(to top, transparent, rgb(255 255 255 / .6) 45%, transparent); opacity: 0; pointer-events: none;
+}
+.hero__shine.is-in { animation: shine 1.5s var(--brush); }
+@keyframes shine { from { opacity: 1; transform: translateY(300%); } 85% { opacity: .9; } to { opacity: 0; transform: translateY(-100%); } }
+/* כל האות היא כפתור עצירה. הסימן מופיע בריחוף, במיקוד וכשההחלפה עצורה */
+.hero__pause {
+  position: absolute; left: var(--ol); top: var(--wt); width: var(--ow); height: var(--oh); padding: 0 0 8%;
+  display: grid; place-items: end center; border: 0; border-radius: 50% / 24%; background: none; color: var(--brand); cursor: pointer;
+}
+.hero__pause[hidden] { display: none; }
+.hero__pause svg { width: 2.75rem; height: 2.75rem; padding: .625rem; border-radius: 50%; background: rgb(255 249 246 / .85); fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .25s; }
+.hero__pause:hover svg, .hero__pause:focus-visible svg, .hero__pause.is-paused svg { opacity: 1; }
+.hero__pause .is-play { display: none; fill: currentColor; }
+.hero__pause.is-paused .is-play { display: block; }
+.hero__pause.is-paused .is-pause { display: none; }
+@media (hover: none) { .hero__pause:not(.is-paused):not(:focus-visible) svg { opacity: 0; } }
+
+.hero__text { position: relative; padding-top: 1.75rem; }
+.hero h1 { position: relative; color: var(--brand); line-height: 1; }
+.hero__line { width: 100%; height: auto; overflow: visible; fill: currentColor; animation: brush .8s .5s var(--brush) backwards; }
+.hero__line + .hero__line { margin-top: 4%; animation-delay: .65s; }
+.hero__text > p { margin-top: 1rem; font-size: clamp(.9375rem, 4.72vw, 1.9375rem); font-weight: 600; line-height: 1.4; }
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; margin-top: 1.5rem; }
+.hero__courses { display: none; }
+
+/* =========================================================
+   פתיחה בנייד ובטאבלט: כמו במחשב. NOA שלמה בפרופורציה הטבעית שלה, והכותרת, המשפט והכפתור מיושרים בדיוק לרוחב שלה.
+   מתחת לכפתור מתחילות תמונות הקורסים, ולכן הפתיחה קצרה ולא ממלאת את כל המסך
+   ========================================================= */
+@media (max-width: 959px) {
+  .hero {
+    --box: min(calc(var(--full) - 2 * var(--edge)), calc(var(--svh) * .82));            /* רוחב הגוש. במסך נמוך הוא צר יותר, כדי שהכפתור ייראה מיד */
+    --w: calc(var(--box) * 1.0197); --wl: calc((var(--full) - var(--box)) / 2 - var(--w) * .0129);   /* הקצוות של N ו-A יושבים על קצות הכותרת */
+    --wt: calc(var(--head) + clamp(.5rem, 2.4vh, 1.5rem));
+    --oh: clamp(calc(var(--w) * .4691), calc(var(--svh) - 31rem), calc(var(--w) * .54));
+  }
+  .hero__stage { padding: calc(var(--wt) + var(--oh)) var(--edge) 1rem; }
+  .hero__photo { will-change: transform; }   /* חובה, כמו במחשב: שומר על הפינות העגולות של ה-O בזמן הטעינה */
+
+  .hero__text { width: var(--box); margin-inline: auto; padding-top: clamp(1.5rem, 4.2vh, 2.25rem); text-align: center; }
+  .hero__text > p { max-width: none; margin-top: clamp(.75rem, 2.2vh, 1.125rem); font-size: clamp(1rem, calc(var(--box) * .054), 1.625rem); font-weight: 400; white-space: nowrap; }
+  .hero__actions { margin-top: clamp(1.125rem, 3vh, 1.625rem); }
+  .hero__actions .btn { flex: 1 1 100%; min-height: 3.75rem; font-size: clamp(1.125rem, calc(var(--box) * .054), 1.5rem); }
+  .hero__actions .btn--go { justify-content: space-between; padding-inline: 1.75rem .5rem; }
+  .hero__actions .btn--go svg { width: 2.75rem; padding: .6875rem; border-radius: 50%; background: rgb(255 255 255 / .16); }
+}
+
+/* =========================================================
+   הקורסים: בחירה למעלה, ומתחתיה קורס אחד במבנה קבוע
+   (תיאור ועובדות, תמונה, ותוכנית לימוד)
+   ========================================================= */
+.courses { padding: var(--gap) var(--side); background: linear-gradient(var(--blush), var(--shell) 16rem); }   /* ממשיך את הצבע של הפתיחה, בלי קו ביניהם */
+.courses, .about, .works, .contact { scroll-margin-top: -1rem; }
+main:focus, main > section:focus { outline: none; }   /* מקבלים מיקוד רק אחרי לחיצה על קישור אליהם */
+.veil { position: fixed; z-index: 8; inset: 0; background: var(--shell); opacity: 0; pointer-events: none; }
+.courses h2 { color: var(--brand); font-size: clamp(2rem, 3.2vw, 3rem); }
+.courses__lead { max-width: none; margin-top: .75rem; }
+
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-top: clamp(1.5rem, 2.6vw, 2.25rem); }
+.tab {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: .625rem;
+  padding: .75rem .5rem .875rem; border-radius: 1.25rem; background: #fff;
+  text-align: center; text-decoration: none; transition: background-color .3s, color .3s;
+}
+.tab img { flex: none; width: 3.5rem; height: 3.5rem; object-fit: cover; border-radius: 50%; }
+.tab strong { display: block; font-size: clamp(.8125rem, 3.8vw, .9375rem); font-weight: 800; line-height: 1.2; }
+.tab small { display: none; }
+@media (hover: hover) { .tab:hover { background: var(--nude); } }
+.tab:active, .works__grid a:active { scale: .98; }
+.tab[aria-selected="true"] { background: var(--brand); color: #fff; }
+/* חץ קטן שמחבר בין הבחירה לקורס הפתוח */
+.tab::after { content: ""; position: absolute; top: 100%; left: 50%; width: 1.25rem; height: .5rem; margin-left: -.625rem; background: var(--brand); clip-path: polygon(0 0, 100% 0, 50% 100%); opacity: 0; transform: translateY(-.5rem); transition: opacity .2s, transform .3s var(--out); }
+.tab[aria-selected="true"]::after { opacity: 1; transform: none; }
+
+.courses__panel { display: grid; gap: 1rem; margin-top: 1rem; }
+.course { overflow: hidden; border-radius: 1.25rem; background: #fff; scroll-margin-top: 1rem; }
+.course[hidden] { display: none; }
+.course__intro { display: grid; gap: 1.5rem; padding: 1rem 1rem 1.5rem; }
+.course__text { padding-inline: .25rem; }
+.course__text { display: flex; flex-direction: column; align-items: start; gap: 1.25rem; order: 2; }
+/* ליווי אחרי הקורס */
+.after { display: flex; align-items: center; gap: clamp(1rem, 2vw, 1.5rem); margin-top: 1.25rem; padding: clamp(1.125rem, 2vw, 1.625rem) clamp(1.25rem, 3vw, 2.5rem); border-radius: 1.25rem; background: #F2E0D8; }
+.after svg { flex: none; width: 3.5rem; padding: .875rem; border-radius: 50%; background: #fff; fill: none; stroke: var(--brand); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.after h3 { color: #5F3528; font-size: clamp(1.1875rem, 1.7vw, 1.5rem); font-weight: 800; line-height: 1.2; }
+.after p { max-width: none; margin-top: .25rem; line-height: 1.5; text-wrap: pretty; }
+.course h3 { color: var(--brand); font-size: clamp(1.75rem, 2.8vw, 2.5rem); font-weight: 800; line-height: 1.1; }
+.course__photo { overflow: hidden; aspect-ratio: 4 / 3; border-radius: 1rem; }
+.course__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+.course--gel .course__photo img { object-position: 50% 14%; }
+
+.course__note { padding: .875rem 1.125rem 1rem; border-radius: 1rem; background: #F2E0D8; color: #5F3528; font-weight: 600; line-height: 1.5; }
+
+.facts { display: grid; width: 100%; }
+.facts div { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--nude); }
+.facts div:first-child { border-top: 1px solid var(--nude); }
+.facts dt { display: flex; align-items: center; gap: .625rem; }
+.facts dd { font-weight: 800; }
+.facts svg { flex: none; width: 1.5rem; fill: none; stroke: var(--brand); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+.course__plan { padding: 1.75rem 1.25rem 2rem; background: var(--blush); }
+.course__planhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 2rem; margin-bottom: 1.75rem; }
+.course__planhead h4 { margin: 0; color: var(--brand); font-size: clamp(1.375rem, 1.9vw, 1.625rem); font-weight: 800; line-height: 1.2; }
+
+/* תוכנית הלימוד: ציר ממוספר. כשמגיעים אליו המספר מתמלא, הטקסט נכנס, והקו נמשך אל השלב הבא */
+.steps { --track: rgb(125 78 63 / .22); counter-reset: s; }
+.steps li { counter-increment: s; position: relative; display: grid; grid-template-columns: 2.75rem 1fr; gap: 1rem; padding-bottom: 1.5rem; }
+.steps li:last-child { padding-bottom: 0; }
+.steps li::before {
+  content: counter(s); z-index: 1; display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+  border-radius: 50%; background: var(--brand); color: #fff; font-size: 1.1875rem; font-weight: 600; line-height: 1;
+  transition: transform .5s cubic-bezier(.3, 1.5, .5, 1), background-color .4s, color .4s;
+}
+.steps li:not(:last-child)::after {
+  content: ""; position: absolute; top: 2.75rem; bottom: 0; right: calc(1.375rem - 1px); width: 2px;
+  background: linear-gradient(var(--brand), var(--brand)) top / 100% 100% no-repeat var(--track);
+  transition: background-size .5s .25s var(--brush);
+}
+.steps li > div { transition: opacity .5s .1s, transform .6s .1s var(--out); }
+.steps h5 { margin: 0; color: #5F3528; padding-top: .5rem; font-size: 1.1875rem; font-weight: 800; line-height: 1.3; }
+.steps p { margin-top: .25rem; line-height: 1.5; }
+.steps__time { display: block; margin-top: .125rem; color: var(--brand); font-weight: 600; }
+.js .steps li:not(.is-done)::before { transform: scale(.6); background: var(--track); color: transparent; }
+.js .steps li:not(.is-done)::after { background-size: 100% 0; }
+.js .steps li:not(.is-done) > div { opacity: 0; transform: translateY(.75rem); }
+
+/* מעבר בין קורסים */
+.js .course.is-entering .course__text { animation: enter .5s var(--out); }
+.js .course.is-entering .course__photo img, .js .course.is-entering .polish { animation: wipe .8s var(--brush); }
+@keyframes enter { from { opacity: 0; transform: translateY(1rem); } }
+@keyframes wipe { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+
+/* מחוון הצבע בהשתלמות */
+.polish__frame { --c: 50%; position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 1rem; touch-action: pan-y; }
+.polish__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
+.polish__color { clip-path: inset(0 0 0 calc(100% - var(--c))); }
+.polish__edge { position: absolute; inset-block: 0; right: var(--c); width: 3px; margin-right: -1.5px; background: #fff; }
+.polish__edge::after { content: ""; position: absolute; top: 50%; left: 50%; width: 2.5rem; height: 2.5rem; transform: translate(-50%, -50%); border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23262220' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center / 1.5rem no-repeat; box-shadow: 0 .5rem 1.5rem rgb(38 34 32 / .3); }
+.polish__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.polish__range:focus-visible ~ .polish__hint { outline: 3px solid var(--ink); outline-offset: 3px; }
+.polish__hint { position: absolute; bottom: .75rem; right: .75rem; padding: .25rem .875rem .3125rem; border-radius: 1.5rem; font-size: .9375rem; background: #fff; color: var(--ink); font-weight: 600; pointer-events: none; }
+
+/* נועה: כתבת היכרות. כותרת גדולה, תמונה בצורת ה-O, והמספרים כהערת שוליים לצד הסיפור.
+   לכל גודל מסך סידור משלו: כאן הנייד, ובהמשך הטאבלט והמחשב */
+.about { display: grid; grid-template: "head head" "facts photo" "story story" "goal goal" / 1fr 58%; column-gap: 1.25rem; padding: var(--gap) var(--side); background: var(--shell); }
+.about > * { min-width: 0; }
+.about__head { grid-area: head; }
+.about__hello { color: var(--brand); font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.4; }
+.about h2 { margin-top: .5rem; color: var(--brand); font-size: clamp(2rem, 9.8vw, 3rem); line-height: 1.04; letter-spacing: -.01em; }
+.about__photo { grid-area: photo; align-self: start; position: relative; overflow: hidden; isolation: isolate; aspect-ratio: 680 / 1096; margin-top: 1.75rem; border-radius: 99rem; will-change: transform; }
+.about__photo img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 40%); }
+.about__facts { grid-area: facts; align-self: center; display: grid; gap: 1.5rem; margin-top: 1.75rem; list-style: none; }
+.about__facts strong { display: block; color: var(--brand); font-size: clamp(4rem, 21vw, 6rem); font-weight: 200; line-height: .85; letter-spacing: -.03em; }
+.about__facts li > span { display: block; max-width: 7em; margin-top: .625rem; color: var(--ink-soft); font-size: 1rem; line-height: 1.35; text-wrap: balance; }
+.about__story { grid-area: story; margin-top: 1.75rem; }
+.about__story p { max-width: 34em; color: var(--ink-soft); font-size: clamp(1.0625rem, 1.35vw, 1.25rem); font-weight: 400; line-height: 1.65; text-wrap: pretty; }
+.about__story p + p { margin-top: 1em; }
+.about__goal { grid-area: goal; max-width: 25em; margin-top: 1.5rem; color: var(--brand); font-size: clamp(1.25rem, 1.8vw, 1.625rem); font-weight: 800; line-height: 1.35; text-wrap: balance; }
+
+@media (min-width: 760px) {
+  .about { grid-template: "head head" auto "story photo" auto "goal photo" auto "facts photo" 1fr / 1fr 40%; column-gap: 3.5rem; }
+  .about h2 { max-width: 13em; font-size: clamp(3rem, 6.8vw, 4rem); }
+  .about__photo { margin-top: 2.5rem; }
+  .about__story { margin-top: 3.5rem; }
+  .about__facts { align-self: start; grid-auto-flow: column; justify-content: start; gap: 3rem; margin-top: 2.5rem; }
+  .about__facts strong { font-size: 6rem; }
+}
+@media (min-width: 960px) {
+  .about { grid-template: "head head photo" auto "facts story photo" auto "facts goal photo" 1fr / auto 1fr auto; column-gap: 0; }   /* 26rem: מעבר לזה התמונה של נועה נמתחת ומיטשטשת */
+  .about__head { align-self: end; padding-top: 1rem; }
+  .about h2 { max-width: 8.75em; margin-top: .75rem; font-size: clamp(3.25rem, 6vw, 5.5rem); line-height: 1; }
+  .about__photo { margin: 0 clamp(2.5rem, 5vw, 5.5rem) 0 0; width: min(34vw, 26rem); }
+  .about__story { margin-top: clamp(2rem, 3vw, 3rem); }
+  .about__facts { grid-auto-flow: row; align-self: start; align-content: start; gap: 2.25rem; margin-top: clamp(2rem, 3vw, 3rem); padding: 0 0 0 clamp(2rem, 4vw, 4.5rem); }
+  .about__facts strong { font-size: clamp(5rem, 7vw, 7rem); }
+}
+
+/* הספרות מתגלגלות עד המספר שכתוב ב-HTML ונעצרות זו אחרי זו */
+.roll { display: inline-flex; direction: ltr; height: 1.2em; margin: -.175em -.3em; padding-inline: .3em; line-height: 1.2; vertical-align: top; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent 91%); mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent 91%); }
+.roll__reel { display: block; width: var(--w); }
+.roll__reel > span { display: flex; justify-content: center; width: 100%; height: 1.2em; }
+.about__facts.is-set .roll__reel { transform: translateY(var(--y)); transition: transform var(--t) var(--wait) cubic-bezier(.16, .8, .2, 1); }
+
+/* כל חלק נכנס כשמגיעים אליו: התמונה נחשפת מלמטה, והטקסט עולה מעט */
+.js .about > :not(.about__photo, .is-in) { opacity: 0; transform: translateY(1rem); }
+.about > .is-in:not(.about__photo) { transition: opacity .7s, transform .8s var(--out); }
+.js .about__photo:not(.is-in) img { clip-path: inset(100% 0 0 round 99rem); transform: scale(1.08); }
+.about__photo.is-in img { clip-path: inset(0 round 99rem); transition: clip-path 1s var(--brush), transform 1.4s var(--out); }
+
+/* ציטוט: המילים עולות אחת אחרי השנייה ומתחדדות */
+.quote { padding: clamp(4rem, 7vw, 6.5rem) var(--side); background: #F2E0D8; text-align: center; }
+.quote blockquote { max-width: 24em; margin-inline: auto; font-size: clamp(1.75rem, 3.8vw, 3.375rem); line-height: 1.2; }
+.quote__one, .quote__all { display: block; text-wrap: balance; }
+.quote__one { color: var(--brand); font-weight: 300; }
+.quote__all { margin-top: .3em; color: #5F3528; font-weight: 800; }
+.quote .word { display: inline-block; opacity: 0; filter: blur(.3em); transform: translateY(.9em) scale(.92); }
+.quote.is-playing .word { opacity: 1; filter: blur(0); transform: none; transition: opacity .7s, filter .8s, transform .9s var(--out); transition-delay: calc(var(--d) * var(--pace, 1)); }
+@media (max-width: 759px) { .quote { --pace: .6; } }   /* בנייד גוללים מהר יותר */
+
+/* עבודות */
+.works { overflow: hidden; padding: var(--gap) var(--side); background: var(--paper); }
+.works__grid { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: clamp(1.75rem, 3vw, 2.75rem); }
+.works__grid li { aspect-ratio: 1; }
+.works__grid .wide { grid-column: 1 / -1; aspect-ratio: 1.2; }
+.works__grid .works__more { grid-column: auto; }
+.works__grid a { position: relative; display: block; height: 100%; overflow: hidden; border-radius: 1.25rem; }
+.works__grid img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--out); }
+.works__cap { position: absolute; inset-block-end: .875rem; inset-inline-start: .875rem; padding: .25rem 1rem .3125rem; border-radius: 1.25rem; background: var(--blush); color: var(--brand); font-weight: 600; opacity: 0; transform: translateY(.5rem); transition: opacity .25s, transform .3s var(--out); }
+/* תמונת השיוף: שתי הציפורניים האמצעיות במרכז, והסבר קצר בתווית */
+.works__filed img { object-position: 41% 50%; }
+.works__pair img { object-position: 22% 50%; }   /* לפני ואחרי: אותו מיקום בשתי התמונות */
+.works__cap b { font-weight: 800; }
+.works__filed .works__cap { font-weight: 400; }
+.works__filed .works__cap b::after { content: ""; display: inline-block; width: 1px; height: .85em; margin-inline: .5rem .25rem; background: currentColor; opacity: .4; vertical-align: -.08em; }
+.works__grid a:focus-visible .works__cap { opacity: 1; transform: none; }
+.works__grid .works__more a { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(1rem, 1.6vw, 1.625rem); background: var(--blush); color: var(--brand); font-size: clamp(1.125rem, 1.5vw, 1.375rem); font-weight: 800; line-height: 1.2; text-decoration: none; transition: background-color .3s, color .3s; }
+.works__more svg { width: 2.25rem; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.works__more bdi { display: block; margin-top: .375rem; font-size: 1rem; font-weight: 400; text-align: right; }
+
+@media (hover: hover) {
+  .works__grid a:hover img { transform: scale(1.04); }
+  .works__grid a:hover .works__cap { opacity: 1; transform: none; }
+  .works__grid .works__more a:hover { background: var(--brand); color: #fff; }
+}
+/* במגע אין ריחוף, ולכן שמות העבודות מוצגים תמיד */
+@media (hover: none) {
+  .works__cap { inset-block-end: .625rem; inset-inline-start: .625rem; padding: .0625rem .75rem .1875rem; font-size: .9375rem; opacity: 1; transform: none; }
+  .works__filed .works__cap { padding-block: .3125rem .4375rem; line-height: 1.3; }
+  .works__filed .works__cap b, .works__filed .works__cap span { display: block; }
+  .works__filed .works__cap b::after { content: none; }
+}
+
+.viewer { width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: #fff; }
+.viewer::backdrop { background: rgb(47 32 27 / .94); }
+.viewer figure { display: grid; place-content: center; justify-items: center; gap: 1rem; height: 100%; padding: 4.5rem 1rem 1.5rem; }
+.viewer img { max-width: min(100%, 64rem); max-height: calc(100vh - 11rem); width: auto; border-radius: 1.25rem; }
+.viewer[open] img { animation: grow .35s var(--out); }
+@keyframes grow { from { opacity: 0; transform: scale(.96); } }
+.viewer strong { margin-inline-end: .5em; }
+.viewer__btn { position: absolute; display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; border: 0; border-radius: 50%; background: var(--blush); color: var(--brand); cursor: pointer; }
+.viewer__btn:hover { background: #fff; }
+.viewer__btn:focus-visible { outline-color: #fff; }
+.viewer__btn svg { width: 1.375rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.viewer__close { top: 1rem; left: 1rem; }
+.viewer__prev, .viewer__next { top: calc(50% - 1.5rem); }
+.viewer__prev { right: 1rem; }
+.viewer__next { left: 1rem; }
+html:has(.viewer[open]) { overflow: hidden; }
+@media (max-width: 759px) {
+  /* החיצים למטה, בהישג האגודל, ולא על הציפורניים */
+  .viewer::backdrop { background: rgb(47 32 27 / .97); }
+  .viewer figure { padding: 4.5rem 1rem 6rem; touch-action: pan-y; }
+  .viewer__prev, .viewer__next { top: auto; bottom: calc(1.25rem + env(safe-area-inset-bottom)); }
+  .viewer__prev { right: calc(50% - 3.5rem); }
+  .viewer__next { left: calc(50% - 3.5rem); }
+}
+
+/* פנייה: כרטיס אחד. מצד אחד הזמנה ותצוגת ההודעה, מצד שני טופס קצר */
+.contact { padding: var(--gap) var(--side); background: var(--shell); }
+.contact__card { max-width: 62rem; margin-inline: auto; overflow: hidden; border-radius: 1.25rem; background: #fff; }
+.js .contact:not(.is-in) .contact__card { opacity: 0; transform: translateY(3rem) scale(.96); }
+.contact.is-in .contact__card { transition: opacity .5s, transform .8s var(--out); }
+.contact__intro { padding: 1.75rem 1.25rem; background: var(--nude); }
+.contact h2 { font-size: clamp(1.75rem, 2.7vw, 2.375rem); line-height: 1.12; }
+.contact__intro .lead { margin-top: .625rem; font-size: 1.125rem; }
+.form { padding: 1.5rem 1.25rem 1.75rem; }
+.field + .field, .form .btn { margin-top: 1.25rem; }
+.field > label:not(.pick), legend { display: block; margin-bottom: .4375rem; padding: 0; font-weight: 600; line-height: 1.4; }
+.optional { font-weight: 300; }
+input[type="text"], textarea {
+  width: 100%; padding: .625rem .9375rem;
+  border: 1px solid var(--taupe); border-radius: .75rem; background: #fff;
+  color: inherit; font: inherit; line-height: 1.5; transition: border-color .2s, box-shadow .2s;
+}
+input[type="text"]:focus, textarea:focus { outline: 0; border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); }
+textarea { display: block; min-height: 4.5rem; resize: vertical; }
+@media (hover: none) { textarea { resize: none; } }
+input[aria-invalid="true"] { border: 2px solid var(--alert); }
+.error { margin-top: .375rem; color: var(--alert); font-weight: 600; }
+
+.picks { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.picks legend { margin-bottom: .4375rem; }
+.pick { position: relative; display: block; cursor: pointer; }
+.pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pick span { display: flex; align-items: center; justify-content: center; height: 100%; min-height: 2.75rem; padding: .25rem .5rem; border: 1px solid var(--taupe); border-radius: .75rem; font-size: clamp(.9375rem, 1.1vw, 1.0625rem); line-height: 1.25; text-align: center; transition: background-color .2s, color .2s, border-color .2s; }
+@media (hover: hover) { .pick:hover span { border-color: var(--brand); background: var(--blush); } }
+.pick input:checked + span { border-color: var(--brand); background: var(--brand); color: #fff; font-weight: 600; }
+.pick input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+.form .btn { min-height: 3.25rem; }
+.btn__icon { display: flex; align-items: center; gap: .625rem; }
+.btn__icon svg { width: 1.375rem; fill: currentColor; }
+.form .small { margin: .75rem auto 0; text-align: center; text-wrap: balance; }
+
+.preview__label { font-size: .9375rem; }
+.preview__bubble { width: fit-content; max-width: 100%; margin-top: .375rem; padding: .75rem 1rem; background: var(--shell); border-radius: 1rem 0 1rem 1rem; white-space: pre-line; overflow-wrap: anywhere; line-height: 1.5; }
+.preview--side, .preview--phone, .viewer__count, .facts .facts__who { display: none; }
+html:not(.js) .preview { display: none; }
+
+/* תחתית */
+.foot { display: grid; justify-items: center; gap: 1.5rem; padding: 2.5rem var(--side); background: var(--brand); color: #fff; }
+.foot__logo img { width: auto; height: 4.75rem; }
+.foot__links { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.75rem; }
+.foot__links a { display: flex; align-items: center; gap: .625rem; min-height: 2.75rem; text-decoration: none; }
+.foot__links svg { width: 1.25rem; height: 1.25rem; fill: var(--nude); transition: transform .3s var(--out); }
+.foot__links a:hover bdi { text-decoration: underline; text-underline-offset: .3em; }
+.foot__links a:hover svg { transform: scale(1.15); }
+.foot__copy { font-size: .9375rem; color: var(--blush); }
+.foot :focus-visible { outline-color: #fff; }
+
+/* =========================================================
+   נייד: פחות גלילה. העבודות מחליקות לצדדים
+   ========================================================= */
+@media (max-width: 759px) {
+  .works__grid {
+    display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(var(--pull) * -1); padding-inline: var(--pull); scroll-padding-inline: var(--pull);
+  }
+  .works__grid::-webkit-scrollbar { display: none; }
+  .works__grid li { flex: none; scroll-snap-align: start; }
+
+  .polish__frame { aspect-ratio: 3 / 2; }
+  .course__text .btn { width: 100%; min-height: 3.25rem; }
+
+  .quote { padding-block: 3rem; }
+
+  /* העבודות: כרטיסים גדולים שמחליקים, וזה שבמרכז גדל */
+  .works h2 { font-size: clamp(1.375rem, 6.6vw, 1.75rem); }
+  .contact h2 { font-size: clamp(1.375rem, 6.4vw, 1.875rem); }
+  .works__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .works__grid { --pull: var(--side); gap: .75rem; margin-top: 1.25rem; }
+  .works__grid li, .works__grid .wide, .works__grid .works__more { width: min(74vw, 21rem); aspect-ratio: 1 / 1.08; }
+  .works__grid a { transition: scale .5s var(--out); }
+
+  .contact__intro { padding: 1.375rem 1.25rem; }
+  .form { padding: 1.25rem 1.25rem 1.5rem; }
+  .field + .field, .form .btn { margin-top: 1rem; }
+  textarea { min-height: 3.25rem; height: 3.25rem; }
+  .foot { gap: 1rem; padding-block: 2rem; }
+}
+
+/* כפתור צף, רק בנייד */
+.sticky { position: fixed; inset-inline: 1.25rem; font-size: 1.0625rem; bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 9; box-shadow: 0 0 0 1.5px rgb(255 255 255 / .6), 0 .75rem 2rem rgb(38 34 32 / .35); }
+.sticky[hidden] { display: none; }
+.sticky.btn { min-height: 3rem; padding-inline: .75rem; white-space: nowrap; }
+.js .sticky { animation: rise .35s var(--out); }
+@keyframes rise { from { opacity: 0; transform: translateY(1.5rem); } }
+
+@media (min-width: 760px) {
+  .tabs { gap: 1rem; }
+  .tab { flex-direction: row; gap: 1rem; padding: .875rem 1rem; text-align: start; }
+  .tab img { width: 4rem; height: 4rem; }
+  .tab strong { font-size: clamp(1.0625rem, 1.5vw, 1.3125rem); }
+  .tab small { display: block; margin-top: .125rem; font-size: 1rem; line-height: 1.35; }
+  .courses__panel { margin-top: 1.25rem; }
+  .course__intro { gap: 1.75rem; padding: 2rem; }
+  .course__text { padding: 0; }
+  .course__plan { padding: 2.25rem 2rem 2.5rem; }
+
+  /* התוכנית נפרשת לרוחב, שלושה שלבים בשורה */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); row-gap: 2.25rem; }
+  .steps li { display: block; padding: 0; padding-inline-end: 2rem; }
+  .steps li:not(:last-child)::after { top: calc(1.375rem - 1px); bottom: auto; right: 2.75rem; left: 0; width: auto; height: 2px; background-position: right; }
+  .steps li:nth-child(3n)::after { display: none; }
+  .js .steps li:not(.is-done)::after { background-size: 0 100%; }
+  .steps li:nth-child(3n + 2)::before, .steps li:nth-child(3n + 2) > div { transition-delay: .4s; }
+  .steps li:nth-child(3n + 2)::after { transition-delay: .65s; }
+  .steps li:nth-child(3n)::before, .steps li:nth-child(3n) > div { transition-delay: .8s; }
+}
+
+@media (min-width: 960px) {
+  :root { --hero-edge: clamp(1.5rem, 3.2vw, 4rem); }
+  /* הקישורים בדיוק במרכז, בין הלוגו לכפתור */
+  .top { display: grid; grid-template-columns: 1fr auto 1fr; }
+  .top__logo { justify-self: start; }
+  .top.is-floating .top__nav { transform: none; }
+  .top__nav { gap: clamp(1.5rem, 2.4vw, 2.5rem); margin: 0; }
+  .top__nav .wide { display: inline; }
+  .top__nav .narrow { display: none; }
+  .top .btn { display: inline-flex; justify-self: end; min-height: 2.5rem; padding: .125rem 1.375rem .1875rem; font-size: .9375rem; }
+
+  /* המילה בצד אחד, הטקסט בצד השני, ושורת הקורסים בתחתית */
+  .hero {
+    --box: min(var(--full) - 2 * var(--hero-edge), 120rem);             /* רוחב התוכן בפתיחה */
+    --out-x: calc((var(--full) - var(--box)) / 2);
+    --w: min(var(--box) * .68, calc((var(--svh) - 15rem) / .4691));
+    /* במסך גבוה האותיות נמתחות מעט לגובה (עד 15%), כדי שלא יישאר סביבן שטח ריק */
+    --oh: clamp(var(--w) * .4691, calc(var(--svh) - var(--head) - var(--row) - 11rem), var(--w) * .54);
+    --lift: clamp(1.5rem, 6.5vh, 5.25rem);                   /* המרווח בין שורת הקורסים לתחתית המסך */
+    --strip: clamp(4.75rem, 9.5vh, 7rem);                    /* גובה שורת הקורסים */
+    --row: calc(var(--strip) + var(--lift));
+    --wl: calc(var(--out-x) - var(--w) * .013);
+    --wt: calc(var(--head) + (var(--svh) - var(--head) - var(--row) - var(--oh)) / 2);
+  }
+  .hero { position: relative; z-index: 1; overflow-x: clip; }
+  .hero__stage { min-height: var(--svh); padding: 0; overflow: visible; }
+  .hero__photo { will-change: transform; }                  /* חובה: בלעדיו כרום מצייר לרגע את ה-O בפינות ישרות כשהתמונות נטענות */
+  .hero__text {
+    position: absolute; top: var(--head); height: calc(var(--svh) - var(--head) - var(--row));
+    right: var(--out-x); width: calc(var(--box) * .318); padding: 0;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .hero h1 { width: calc(var(--box) * .318); }
+  .hero__text > p { max-width: none; margin-top: clamp(1.5rem, 3.6vh, 2.5rem); font-size: calc(var(--box) * .0182); line-height: 1.4; white-space: nowrap; }
+  .hero__actions { margin-top: clamp(1.5rem, 3.6vh, 2.5rem); }
+  .hero__actions .btn { width: clamp(17rem, calc(var(--box) * .235), 27rem); min-height: clamp(4rem, 8vh, 5.25rem); font-size: clamp(1.1875rem, calc(var(--box) * .0165), 1.75rem); border-radius: 3rem; }
+  .hero__actions .btn--go { justify-content: space-between; padding-inline: 2.25rem .625rem; }
+  .btn--go svg { width: clamp(2.75rem, 5.6vh, 3.75rem); padding: clamp(.6875rem, 1.4vh, .9375rem); border-radius: 50%; background: rgb(255 255 255 / .16); }
+  .btn--go:hover svg { background: #fff; color: var(--brand); }
+  .btn--go:hover path { transform: translateX(-.125rem); }
+
+  .hero__courses {
+    position: absolute; top: calc(var(--svh) - var(--row)); inset-inline: var(--out-x);
+    display: grid; grid-template-columns: repeat(3, 1fr); height: var(--strip); border-radius: 1.25rem; background: #fff;
+    box-shadow: 0 .5rem 2.25rem rgb(94 53 40 / .07);
+    opacity: var(--linger, 1); translate: 0 var(--slip, 0px);                          /* מלווה את הגלילה עד הגבול עם אזור הקורסים */
+  }
+  .hero__courses a { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 1.75rem; border-radius: 1.25rem; line-height: 1.35; text-decoration: none; transition: background-color .3s; }
+  .hero__courses a + a::before { content: ""; position: absolute; right: 0; top: 28%; bottom: 28%; width: 1px; background: var(--nude); }
+  .hero__courses strong { display: block; color: var(--brand); font-size: clamp(1.125rem, 1.35vw, 1.5rem); font-weight: 800; }
+  .hero__courses svg { flex: none; width: 1.5rem; fill: none; stroke: var(--brand); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--out); }
+  .hero__courses a:hover { background: var(--nude); }
+  .hero__courses a:hover svg { transform: translateX(-.375rem); }
+
+  .course__intro { grid-template-columns: 1fr 1.08fr; gap: clamp(2.5rem, 4vw, 4rem); align-items: center; padding: 2.5rem; padding-inline-start: 3rem; }
+  .course__text { order: 0; }
+  .course__plan { padding: 2.5rem 3rem 3rem; }
+
+  .sticky { display: none; }
+
+  .foot { grid-template-columns: 1fr auto 1fr; align-items: center; gap: 2rem; padding-block: 1.75rem; }
+  .foot__logo { justify-self: start; }
+  .foot__copy { justify-self: end; }
+
+  .contact__card { display: grid; grid-template-columns: 5fr 6fr; }
+  .contact__intro { display: flex; flex-direction: column; padding: 2.5rem; }
+  .form { padding: 2.25rem 2.5rem; }
+  .js .preview--side { display: block; margin-top: auto; padding-top: 2rem; }
+  .preview--side .preview__bubble { background: #fff; }
+}
+
+/* טלפון שוכב */
+@media (max-width: 959px) and (max-height: 500px) and (orientation: landscape) {
+  /* המילה בצד אחד והטקסט בצד השני, כמו במחשב */
+  .hero { --box: 36vw; --w: calc(var(--full) * 0.52); --wl: calc(var(--edge) - var(--w) * .0129); --wt: calc(var(--head) + .5rem); --oh: calc(var(--svh) - var(--head) - 2.5rem); }
+  .hero__stage { padding: calc(var(--head) + 1rem) var(--edge) 0; }
+  .hero__text { min-height: calc(var(--svh) - var(--head) - 2.5rem); margin-inline: 0; text-align: start; }
+  .hero__text > p { font-size: 1rem; white-space: normal; }
+  .hero__actions .btn { min-height: 3.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* =========================================================
+   תמונות גדולות במקום קופסאות, ותנועה. אותם צבעים, פינות וכותרות
+   ========================================================= */
+/* בחירת הקורס: שלוש תמונות. הנבחרת נפתחת */
+.tabs { display: flex; gap: .5rem; height: 13rem; }
+.tab, .tabs .tab { flex: 1 1 0; flex-direction: column; min-width: 0; overflow: hidden; justify-content: end; align-items: stretch; padding: 0; color: #fff; text-align: start; background: var(--brand); transition: flex-grow .8s var(--out); }
+.tab[aria-selected="true"] { flex-grow: 1.45; }
+.tab img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; transition: transform 1.2s var(--out); }
+.tab::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(to top, rgb(64 32 23 / .9), rgb(64 32 23 / .35) 45%, rgb(64 32 23 / .12)); transition: opacity .5s; }
+@media (max-width: 759px) { .courses { padding-top: 1.75rem; } .courses__lead { display: none; } .courses h2 { font-size: clamp(1.75rem, 8.2vw, 2rem); } .about { padding-block: 2.75rem; } }
+.tab[aria-selected="true"]::before { background: linear-gradient(to top, rgb(64 32 23 / .82), transparent 60%); }
+.tab::after { content: none; }
+.tab > span { position: relative; z-index: 2; padding: .875rem clamp(.375rem, 2vw, .75rem); }
+.tab strong { font-size: clamp(.75rem, 3.5vw, 1.0625rem); }
+.tab[aria-selected="true"] strong { font-size: clamp(.875rem, 4.3vw, 1.375rem); }
+@media (hover: hover) { .tab:hover { background: var(--brand); } .tab:hover img { transform: scale(1.05); } }
+.course--acrylic .course__photo, .course--gel .course__photo { display: none; }
+
+
+
+/* ציטוט: הצילום נמוג אל הרקע, כמו NOA */
+.quote { position: relative; overflow: hidden; padding-top: 15rem; }
+.quote figure { position: relative; }
+.quote__photo { position: absolute; inset: 0 0 auto; height: 20rem; overflow: hidden; -webkit-mask-image: linear-gradient(#000 40%, transparent); mask-image: linear-gradient(#000 40%, transparent); }
+.quote__photo img { position: absolute; top: -4%; width: 100%; height: 108%; object-fit: cover; object-position: 60% 50%; transform: translateY(calc((var(--view, .5) - .5) * 6%)); }
+
+/* פנייה: כרטיס מרחף. הצילום יושב בתוכו עם פינות משלו, ותצוגת ההודעה בלוח זכוכית */
+.contact { background: radial-gradient(44rem 30rem at 88% 12%, #F5DCD1, transparent 72%), radial-gradient(40rem 28rem at 8% 92%, #F8E4DB, transparent 72%), var(--shell); }
+.contact__card { max-width: 74rem; padding: .5rem; border-radius: 1.75rem; box-shadow: 0 .375rem 1rem rgb(94 53 40 / .06), 0 2.5rem 5rem -1.25rem rgb(94 53 40 / .34); }
+.contact__intro { position: relative; overflow: hidden; padding: 1.5rem 1.25rem 1.625rem; border-radius: 1.375rem; color: #fff; background: var(--brand); }
+.contact__intro > * { position: relative; }
+.contact__intro > .contact__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.contact__intro::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(to bottom, rgb(74 36 26 / .9), rgb(74 36 26 / .66)); }
+.contact__intro > *:not(.contact__photo) { z-index: 2; }
+.preview--side .preview__bubble { color: var(--ink); }
+
+.form { display: flex; flex-direction: column; justify-content: center; }
+.form input[type="text"], .form textarea { padding: .8125rem 1.125rem; border-color: #A88777; border-radius: 1rem; background: #FCF7F4; transition: background-color .25s, border-color .25s, box-shadow .25s; }
+.form input[type="text"]:focus, .form textarea:focus { border-color: var(--brand); background: #fff; box-shadow: 0 0 0 .25rem rgb(125 78 63 / .16); }
+.form input[aria-invalid="true"] { border: 2px solid var(--alert); }
+.pick span { gap: .4375rem; min-height: 3rem; border-color: #A88777; border-radius: 2rem; background: #fff; transition: background-color .25s, color .25s, border-color .25s, box-shadow .3s, transform .3s var(--out); }
+.pick input:checked + span { box-shadow: 0 .625rem 1.25rem -.5rem rgb(94 53 40 / .6); }
+.pick input:checked + span::before { content: ""; flex: none; width: 1rem; height: 1rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; animation: tick .35s var(--out); }
+@keyframes tick { from { opacity: 0; transform: scale(.3); } }
+.form .btn { min-height: 3.625rem; font-size: 1.125rem; box-shadow: 0 1rem 1.875rem -.75rem rgb(94 53 40 / .65); transition: color .3s, transform .3s var(--out), box-shadow .3s; }
+@media (hover: hover) { .form .btn:hover { transform: translateY(-2px); box-shadow: 0 1.375rem 2.25rem -.75rem rgb(94 53 40 / .7); } }
+/* השדה גדל לגובה עם הטקסט. overflow-wrap ו-min-width שומרים שרצף ארוך בלי רווחים לא ימתח את הכרטיס */
+.form textarea { field-sizing: content; height: auto; max-height: 11rem; overflow-wrap: anywhere; scrollbar-width: thin; scrollbar-color: var(--nude-deep) transparent; }
+.form, .form .field, .contact__intro { min-width: 0; }
+.count { max-width: none; margin-top: .3125rem; padding-inline: .25rem; font-size: .875rem; line-height: 1.4; text-align: end; color: var(--taupe-dark); }
+.count .is-full { color: var(--alert); font-weight: 600; }
+.form__safe { display: flex; align-items: center; justify-content: center; gap: .5rem; }
+.form__safe svg { flex: none; width: 1.125rem; fill: none; stroke: var(--brand); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.works__pause { display: none; }
+
+@media (max-width: 759px) { .quote { padding-block: 17rem 3rem; } .quote__photo { height: 18rem; -webkit-mask-image: linear-gradient(#000 66%, transparent); mask-image: linear-gradient(#000 66%, transparent); } }
+@media (min-width: 760px) and (max-width: 959px) { .quote { padding-top: 25rem; } .quote__photo { height: 27rem; -webkit-mask-image: linear-gradient(#000 74%, transparent); mask-image: linear-gradient(#000 74%, transparent); } }
+
+@media (min-width: 760px) {
+  .tabs { gap: .75rem; height: clamp(18rem, 33vw, 30rem); }
+  .tab { gap: 0; padding: 0; }
+  .tab img { width: 100%; height: 100%; }
+  .tab[aria-selected="true"] { flex-grow: 2.3; }
+  .tab > span { padding: 1.5rem 1.75rem; }
+  .tab strong, .tab[aria-selected="true"] strong { font-size: clamp(1.25rem, 2.1vw, 2rem); transform-origin: 100% 100%; }
+  .tab small { margin-top: .375rem; font-size: 1.0625rem; }
+
+
+  /* העבודות: רצועה שנעה לאט לכל רוחב הדף */
+  .works__head { display: flex; align-items: center; justify-content: space-between; }
+  .works__grid { display: flex; gap: 0; margin-inline: calc(var(--side) * -1); }
+  .works__grid { overflow-x: auto; }
+  .works__grid li { flex: none; height: clamp(18rem, 27vw, 26rem); aspect-ratio: .82; padding-inline-end: .875rem; }
+  .works__grid .mid { aspect-ratio: 1.08; }
+  .works__grid .wide { aspect-ratio: 1.4; }
+  .works__grid .works__more { aspect-ratio: .72; }
+  /* שני קצות הרצועה נמוגים אל הרקע */
+  .works { position: relative; }
+  .works::before, .works::after { content: ""; position: absolute; z-index: 2; inset-block: 0; width: clamp(5rem, 15vw, 19rem); pointer-events: none; }
+  .works::before { right: 0; background: linear-gradient(to left, #fff, rgb(255 255 255 / .94) 12%, rgb(255 255 255 / .74) 32%, rgb(255 255 255 / .4) 56%, rgb(255 255 255 / .13) 78%, transparent); }
+  .works::after { left: 0; background: linear-gradient(to right, #fff, rgb(255 255 255 / .94) 12%, rgb(255 255 255 / .74) 32%, rgb(255 255 255 / .4) 56%, rgb(255 255 255 / .13) 78%, transparent); }
+  .works__head { position: relative; z-index: 3; }
+  .works__cap { opacity: 1; transform: none; }
+  .works__pause { display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; border: 0; border-radius: 50%; background: var(--nude); color: var(--brand); cursor: pointer; }
+  .works__pause svg { width: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .works__pause .is-play { display: none; fill: currentColor; }
+  .works__pause.is-paused .is-play { display: block; }
+  .works__pause.is-paused .is-pause { display: none; }
+}
+
+@media (min-width: 960px) {
+  /* הקורס: הטקסט ליד התוכנית, בלי לחזור על התמונה */
+  .course--acrylic, .course--gel { display: grid; grid-template-columns: 5fr 7fr; }
+  .course--acrylic .course__intro, .course--gel .course__intro { grid-template-columns: 1fr; align-items: start; padding: 2.75rem 2.5rem 2.75rem 2.25rem; }
+  .course--acrylic .course__plan, .course--gel .course__plan { padding: 2.75rem 2.5rem; }
+  :is(.course--acrylic, .course--gel) .steps { grid-template-columns: 1fr 1fr; row-gap: 1.75rem; }
+  :is(.course--acrylic, .course--gel) .steps li:nth-child(3):not(:last-child)::after { display: block; }
+  :is(.course--acrylic, .course--gel) .steps li:nth-child(2n)::after { display: none; }
+
+  .contact__card { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); padding: .75rem; border-radius: 2.25rem; }
+  .contact__intro { min-height: 37rem; padding: 2.5rem 2.25rem 1.25rem; border-radius: 1.625rem; }
+  .contact__intro > .contact__photo { object-position: 50% 42%; }
+  .contact__intro::before { background: linear-gradient(to bottom, rgb(74 36 26 / .9), rgb(74 36 26 / .68) 26%, rgb(74 36 26 / .12) 54%, transparent 70%); }
+  .contact h2 { font-size: clamp(2rem, 3vw, 2.875rem); }
+  .form { padding: 2.25rem 2.75rem 2rem; }
+  .field + .field, .form .btn { margin-top: 1.625rem; }
+  .form textarea { min-height: 5.5rem; }
+  .js .preview--side { margin: auto -1rem 0; padding: 1rem 1.125rem 1.125rem; border: 1px solid rgb(255 255 255 / .5); border-radius: 1.375rem; background: rgb(74 36 26 / .42); -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3); }
+  /* הודעה ארוכה נחתכת אחרי 7 שורות בתצוגה בלבד. לווטסאפ היא נשלחת שלמה */
+  .preview--side .preview__bubble { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; overflow: hidden; width: auto; margin-top: .5rem; padding: 0 1.125rem; border: solid #fff; border-width: .875rem 0; border-radius: 1.125rem .25rem 1.125rem 1.125rem; box-shadow: 0 .75rem 1.5rem -.5rem rgb(40 18 12 / .45); }
+
+  .quote { min-height: clamp(26rem, 40vw, 38rem); display: grid; align-items: center; padding-block: 4rem; text-align: start; }
+  .quote figure { width: 54%; }
+  .quote blockquote { max-width: none; margin: 0; font-size: clamp(2.25rem, 4vw, 4.25rem); line-height: 1.1; }
+  /* הצילום תמיד מתחיל בקצה המסך. 100rem: הרוחב שבו כל ארבע הציפורניים עוד נכנסות לגובה הפס */
+  .quote__photo { inset: 0 auto 0 0; width: min(58%, 100rem); height: auto; --fade: linear-gradient(to right, #000 58%, rgb(0 0 0 / .8) 68%, rgb(0 0 0 / .4) 79%, rgb(0 0 0 / .12) 89%, transparent 97%); -webkit-mask-image: var(--fade); mask-image: var(--fade); }
+  .quote__photo img { top: -2%; height: 104%; object-position: 78% 50%; transform: translateY(calc((var(--view, .5) - .5) * 3%)); }
+
+  /* הפתיחה מגיבה לעכבר בעדינות */
+  .hero__letters { translate: calc(var(--mx, 0) * -.5rem) calc(var(--my, 0) * -.375rem); transition: translate .6s var(--out); }
+  .hero__photo img { translate: calc(var(--mx, 0) * .75rem) calc(var(--my, 0) * .5rem); transition: translate .6s var(--out); }
+}
+
+/* ---------- הגלריה: מניפה של עבודות בצורת ה-O ---------- */
+/* המיקום על הקשת מחושב ב-motion.js. בלי JavaScript נשארת רשת תמונות רגילה */
+.fan { display: none; }
+.works.is-fan { position: relative; padding-inline: 0; }
+.is-fan .works__head { display: flex; align-items: center; justify-content: space-between; padding-inline: var(--side); }
+.is-fan .works__grid {
+  --h: clamp(20.75rem, 27vw, 27rem);
+  position: relative; z-index: 0; isolation: isolate; display: block; width: 100%; height: calc(var(--h) + var(--drop, 2rem)); margin: clamp(1.25rem, 2.4vw, 2.25rem) 0 0; padding: 0;
+  overflow: visible; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none;
+}
+.is-fan .works__grid.is-dragging { cursor: grabbing; }
+.is-fan .works__grid li, .is-fan .works__grid .wide, .is-fan .works__grid .mid, .is-fan .works__grid .works__more {
+  position: absolute; top: 0; left: 50%; width: calc(var(--h) * .72); height: var(--h); margin-left: calc(var(--h) * -.36); padding: 0; aspect-ratio: auto; will-change: transform;
+}
+.is-fan .works__grid a { height: 100%; border-radius: 999px; box-shadow: 0 1.25rem 2.5rem -.75rem rgb(94 53 40 / calc(.1 + .28 * var(--near, 0))); scale: 1; -webkit-user-drag: none; }
+.is-fan .works__grid img { pointer-events: none; }
+/* הזזה קלה, כדי שקצות הציפורניים לא ייחתכו בעיגול */
+.is-fan .works__grid img[src*="/navy-1100"] { object-position: 27% 50%; }
+.is-fan .works__grid img[src*="/pink-filed"] { object-position: 35% 50%; }
+.is-fan .works__grid img[src*="/burgundy-close"] { object-position: 12% 50%; }
+.is-fan .works__grid img[src*="/gel-french"] { object-position: 72% 50%; }
+.is-fan .works__grid li:not(.is-front) a { cursor: inherit; }
+.is-fan .works__grid .is-front a { cursor: zoom-in; }
+.is-fan .works__grid .works__more a { align-items: center; justify-content: center; gap: 1.25rem; padding: 1.5rem; text-align: center; }
+.is-fan .works__more bdi { text-align: center; }
+.is-fan .works__cap { display: none; }
+/* טבעת דקה סביב העבודה שבמרכז */
+.is-fan .works__grid li::after { content: ""; position: absolute; inset: -.625rem; border: 1.5px solid var(--nude-deep); border-radius: 999px; opacity: 0; transform: scale(.94); transition: opacity .3s, transform .5s var(--out); pointer-events: none; }
+.is-fan .works__grid .is-front.is-still::after { opacity: 1; transform: none; }
+
+.is-fan .fan { position: relative; z-index: 3; display: flex; align-items: center; justify-content: center; gap: clamp(.75rem, 2.5vw, 2rem); margin-top: clamp(1rem, 1.8vw, 1.5rem); padding-inline: 1.25rem; }
+.fan__text { width: min(20rem, 58vw); min-height: 3.75rem; text-align: center; }
+.fan__name { display: block; color: var(--brand); font-size: clamp(1.25rem, 1.9vw, 1.75rem); font-weight: 800; line-height: 1.25; }
+.fan__kind { display: block; margin-top: .125rem; color: var(--ink-soft); line-height: 1.4; }
+.fan__text.is-new > * { animation: enter .45s var(--out); }
+.fan__text.is-new > * + * { animation-delay: .06s; animation-fill-mode: backwards; }
+.fan__btn, .is-fan .works__pause { display: grid; flex: none; place-items: center; width: 3rem; height: 3rem; padding: 0; border: 0; border-radius: 50%; background: var(--nude); color: var(--brand); cursor: pointer; transition: background-color .25s, color .25s, scale .2s; }
+.fan__btn svg, .is-fan .works__pause svg { width: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.is-fan .works__pause[hidden] { display: none; }
+.is-fan .works__pause .is-play { display: none; fill: currentColor; }
+.is-fan .works__pause.is-paused .is-play { display: block; }
+.is-fan .works__pause.is-paused .is-pause { display: none; }
+.fan__btn:active { scale: .92; }
+@media (hover: hover) { .fan__btn:hover, .is-fan .works__pause:hover { background: var(--brand); color: #fff; } .is-fan .works__grid li:not(.is-front) a:hover img { transform: none; } }
+@media (max-width: 759px) {
+  .is-fan .works__grid { --h: min(102vw, 66vh, 28rem); margin-top: 1.125rem; }
+  .works.is-fan { padding-block: 2.5rem; }
+  .is-fan .works__pause { width: 2.75rem; height: 2.75rem; }
+  .fan__text { min-height: 3.375rem; }
+}
+
+/* ---------- חזרה למעלה, ומעליו כפתור הנגישות ---------- */
+/* זכוכית, כמו בסרגל הצף: שקוף למחצה, מטשטש את מה שמתחתיו, עם קו אור בשפה העליונה */
+.to-top, .a11y-open {
+  position: fixed; z-index: 9; left: 1.25rem; bottom: calc(1.125rem + env(safe-area-inset-bottom)); display: grid; place-items: center; width: 2.875rem; height: 2.875rem; padding: 0; border-radius: 50%; cursor: pointer;
+  border: 1px solid rgb(255 255 255 / .65); background: linear-gradient(150deg, rgb(255 255 255 / .84), rgb(255 250 247 / .6)); color: #5F3528;
+  -webkit-backdrop-filter: blur(14px) saturate(1.6) brightness(1.3); backdrop-filter: blur(14px) saturate(1.6) brightness(1.3);
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / .8), 0 .25rem 1rem rgb(94 53 40 / .14);
+}
+.to-top { opacity: 0; visibility: hidden; transform: translateY(calc(var(--lift, 0px) * -1 + 1rem)) scale(.9); transition: opacity .3s, visibility .3s, transform .35s var(--out), background-color .25s, color .25s; }
+.to-top.is-on { opacity: 1; visibility: visible; transform: translateY(calc(var(--lift, 0px) * -1 - var(--up, 0rem))); }
+.to-top svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.to-top__track { stroke: rgb(125 78 63 / .18); stroke-width: 1.8; }
+.to-top__ring { stroke-width: 2.4; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--read, 0)); transform: rotate(-90deg); transform-origin: center; }
+.to-top path { transition: transform .3s var(--out); }
+.a11y-open { transform: translate(var(--beside, 0), calc(var(--lift, 0px) * -1 - var(--above, 0rem))); transition: transform .45s var(--out), background-color .25s, color .25s; }
+.a11y-open.is-above { --above: 3.5rem; }
+.a11y-open svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.a11y-open svg circle { fill: currentColor; stroke: none; }
+@media (hover: hover) { :is(.to-top, .a11y-open):hover { background: rgb(125 78 63 / .82); color: #fff; } .to-top:hover path { transform: translateY(-2px); } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .to-top, .a11y-open { background: rgb(255 255 255 / .92); } }
+@media (prefers-reduced-transparency: reduce) { .to-top, .a11y-open { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (min-width: 960px) { .to-top, .a11y-open { left: 1.5rem; bottom: 1.5rem; } }
+/* בטלפון הכול בשורה אחת בתחתית, באותו גובה: "השאירי פרטים", חץ למעלה ונגישות. כשהחץ מופיע הכפתור מתקצר ומפנה לו מקום,
+   ולכן לעולם אין כפתורים זה מעל זה. ליד הטופס הנגישות הופכת ללשונית צרה בקצה המסך ולא מסתירה שדות */
+@media (max-width: 959px) {
+  .to-top, .a11y-open { bottom: calc(1rem + env(safe-area-inset-bottom)); width: 3rem; height: 3rem; background: rgb(255 250 247 / .94); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .to-top { left: 4.75rem; }
+  .a11y-open { transition: transform .35s var(--out), width .3s var(--out), left .3s var(--out), border-radius .3s, background-color .25s, color .25s; }
+  .a11y-open.is-cover { border: 1.5px solid rgb(255 255 255 / .8); background: rgb(255 255 255 / .16); color: #fff; box-shadow: none; }
+  .a11y-open.is-aside { left: 0; width: 1.75rem; border-radius: 0 1rem 1rem 0; border-inline-end-width: 0; }
+  .a11y-open.is-aside svg { width: 1.125rem; }
+  .a11y-open::before { content: ""; position: absolute; inset: 0 -.875rem 0 0; }        /* גם הלשונית הצרה נוחה ללחיצה */
+  .a11y-open:not(.is-aside)::before { content: none; }
+  .js .sticky { inset-inline: 1.25rem 4.75rem; transition: left .3s var(--out), scale .2s; }
+  .js .sticky.is-short { left: 8.25rem; }
+}
+
+/* ---------- תפריט נגישות: רשימה שקטה של מתגים ---------- */
+.a11y { position: fixed; inset: auto auto 1rem 1.25rem; width: min(21rem, 100vw - 2.5rem); max-height: calc(100dvh - 2rem); margin: 0; padding: 1.125rem 1.125rem .5rem; overflow: auto; overscroll-behavior: contain; border: 0; border-radius: 1.375rem; background: #fff; color: var(--ink); box-shadow: 0 1rem 3rem rgb(94 53 40 / .2); font-size: 1rem; line-height: 1.35; scrollbar-width: thin; }
+.a11y[open] { animation: rise .3s var(--out); }
+.a11y::backdrop { background: transparent; }
+.a11y button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.a11y__head { display: flex; align-items: center; justify-content: space-between; }
+.a11y__head h2 { color: var(--brand); font-size: 1.1875rem; }
+.a11y__close { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin: -.5rem 0 -.5rem -.5rem; padding: 0; border-radius: 50%; }
+.a11y__close svg { width: 1.125rem; fill: none; stroke: var(--ink-soft); stroke-width: 2; stroke-linecap: round; }
+.a11y__label { margin-top: .75rem; color: var(--ink-soft); font-size: .875rem; }
+.a11y__size { display: grid; grid-template-columns: repeat(3, 1fr); gap: .125rem; margin: .375rem 0 .625rem; padding: .25rem; border-radius: .875rem; background: #F4EEEA; }
+.a11y__size button { min-height: 2.25rem; padding: .25rem; border-radius: .6875rem; font-size: .9375rem; transition: background-color .25s, color .25s; }
+.a11y__size button[aria-checked="true"] { background: var(--brand); color: #fff; font-weight: 600; }
+.a11y__row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 2.75rem; padding: .5rem 0; text-align: start; }
+.a11y .a11y__row { border-top: 1px solid #F0E7E2; }
+.a11y__row small { display: block; margin-top: .125rem; color: var(--ink-soft); font-size: .8125rem; }
+.a11y__switch { flex: none; position: relative; width: 2.5rem; height: 1.5rem; border-radius: 1rem; background: #98928F; transition: background-color .25s; }
+.a11y__switch::after { content: ""; position: absolute; top: .1875rem; right: .1875rem; width: 1.125rem; height: 1.125rem; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgb(64 32 23 / .3); transition: transform .3s var(--out); }
+.a11y__row[aria-checked="true"] .a11y__switch { background: var(--brand); }
+.a11y__row[aria-checked="true"] .a11y__switch::after { transform: translateX(-1rem); }
+.a11y__foot { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #F0E7E2; }
+.a11y__foot :is(a, button) { min-height: 2.75rem; padding: .625rem 0; font-size: .9375rem; }
+.a11y__foot a { color: var(--brand); font-weight: 600; text-decoration: none; }
+.a11y__foot button { color: var(--ink-soft); }
+@media (hover: hover) { .a11y__foot :is(a, button):hover { text-decoration: underline; text-underline-offset: .25em; } }
+@media (hover: none) { .a11y__row[data-key="cursor"] { display: none; } }
+.foot__copy a { display: inline-block; margin-inline-start: .75rem; padding: .625rem 0; text-underline-offset: .25em; }
+@media (max-width: 759px) { .foot { gap: .625rem; padding-block: 1.5rem; } .foot__copy { text-align: center; } .foot__copy a { display: block; width: max-content; margin: -.375rem auto -.75rem; padding: .625rem .75rem; } }
+
+/* מה שהתפריט מפעיל */
+html.a11y-size-1 { font-size: 115%; }
+html.a11y-size-2 { font-size: 130%; }
+html.a11y-contrast { --brand: #4A2214; --nude-text: #4A2214; --nude-deep: #7D4E3F; --taupe: #3A2A22; --taupe-dark: #2A1D17; --ink: #000; --ink-soft: #000; --shell: #fff; --blush: #fff; --alert: #7A1616; }
+.a11y-contrast .lead { font-weight: 500; }
+.a11y-contrast :is(.course, .after, .facts div, .hero__courses, .form input:not([type="radio"]), .form textarea) { box-shadow: 0 0 0 1.5px #4A2214; }
+.a11y-contrast :is(.to-top, .a11y-open) { border-color: #4A2214; background: #fff; color: #4A2214; }
+.a11y-contrast .a11y__switch { background: #6B5A52; }
+.a11y-font body, .a11y-font :is(button, input, textarea, h1, h2, h3, h4, h5) { font-family: Arial, "Arial Hebrew", sans-serif !important; }
+.a11y-space :is(main, .foot, .a11y) :is(p, li, dd, dt, label, small, legend, blockquote) { line-height: 1.95 !important; letter-spacing: .035em; word-spacing: .14em; }
+:is(.a11y-space, .a11y-font) .hero__text > p { white-space: normal; }
+@media (max-width: 959px) { :is(.a11y-size-1, .a11y-size-2) .hero__text > p { white-space: normal; } }
+.a11y-gray::after { content: ""; position: fixed; z-index: 50; inset: 0; pointer-events: none; -webkit-backdrop-filter: grayscale(1); backdrop-filter: grayscale(1); }
+.a11y-gray .a11y { filter: grayscale(1); }
+html.a11y-still { scroll-behavior: auto; }
+.a11y-still *, .a11y-still *::before, .a11y-still *::after { animation: none !important; transition: none !important; }
+.a11y-links a { text-decoration: underline !important; text-decoration-thickness: 2px !important; text-underline-offset: .2em; }
+.a11y-heads :is(main, .page) :is(h1, h2, h3, h4, h5) { outline: 2px dashed var(--nude-deep); outline-offset: .3em; }
+.a11y-focus :focus-visible { outline: 4px solid #174EA6 !important; outline-offset: 4px; box-shadow: 0 0 0 4px #fff !important; }
+.a11y-cursor, .a11y-cursor * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M6 3v32l8.5-8 5.5 13 6-2.6-5.500-12.700H32z' fill='%23000' stroke='%23fff' stroke-width='2.500' stroke-linejoin='round'/%3E%3C/svg%3E") 6 3, auto !important; }
+
+/* טקסט מוגדל: הסרגל, הכיתוב שעל התמונה והמספרים גדלים רק עד רוחב המסך */
+.top__logo, .top .btn { flex: none; }
+@media (min-width: 960px) { html.a11y-size-2 .top__nav { gap: clamp(.75rem, 1.5vw, 2rem); font-size: min(1em, 1.7vw); } }
+@media (max-width: 759px) {
+  html:is(.a11y-size-1, .a11y-size-2, .a11y-font) .top .top__nav { gap: 2.6vw; font-size: min(1em, 4.1vw); }
+  html:is(.a11y-size-1, .a11y-size-2, .a11y-space, .a11y-font) .about__facts li > span { font-size: min(1rem, 4.6vw); letter-spacing: 0; word-spacing: 0; }
+  html:is(.a11y-size-1, .a11y-size-2) .about h2 { font-size: min(1em * 2.5, 10.4vw); }
+}
+
+/* ---------- עמוד הצהרת הנגישות ---------- */
+.page { max-width: 46rem; margin-inline: auto; padding: 2rem 1.25rem 4rem; }
+.page__logo { display: inline-block; }
+.page__logo img { width: auto; height: 3.5rem; }
+.page h1 { margin-top: 2rem; color: var(--brand); font-size: clamp(2rem, 5vw, 3rem); }
+.page h2 { margin-top: 2.25rem; color: var(--brand); font-size: 1.5rem; }
+.page p { max-width: none; margin-top: .875rem; }
+.page ul { display: grid; gap: .5rem; margin-top: .875rem; padding-inline-start: 1.25rem; list-style: disc; }
+.page main a:not(.btn) { color: var(--brand); font-weight: 600; text-underline-offset: .25em; }
+.page .btn { margin-top: 2.5rem; }
+
+/* ---------- המשכיות מהפתיחה לקורסים ---------- */
+/* שלוש התמונות נפתחות מלמעלה למטה, זו אחרי זו, כאילו נמשכו מהסרגל */
+.js .tab { clip-path: inset(-1rem); }
+.js .tabs:not(.is-open) .tab { clip-path: inset(0 0 100%); translate: 0 -2.5rem; }
+.tabs.is-open .tab { transition: flex-grow .8s var(--out), clip-path .9s var(--late, 0s) var(--out), translate .9s var(--late, 0s) var(--out); }
+.tabs.is-open:not(.is-settled) .tab:nth-child(2) { --late: .1s; }
+.tabs.is-open:not(.is-settled) .tab:nth-child(3) { --late: .2s; }
+.tabs .tab.is-awaited { visibility: hidden; clip-path: none; translate: none; }
+/* הכרטיס שנלחץ בסרגל עף אל התמונה של הקורס והופך אליה */
+.flyer { position: fixed; z-index: 9; top: 0; left: 0; overflow: hidden; border-radius: 1.25rem; background: #fff; pointer-events: none; box-shadow: 0 1.25rem 3rem rgb(94 53 40 / .18); }
+.flyer .tab { position: absolute; inset: 0; width: 100%; height: 100%; clip-path: none; opacity: var(--in, 0); transition: none; }
+.flyer__from { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 1.75rem; line-height: 1.35; opacity: calc(1 - var(--in, 0) * 1.6); }
+.flyer__from strong { display: block; color: var(--brand); font-size: clamp(1.125rem, 1.35vw, 1.5rem); font-weight: 800; }
+.hero__courses a.is-flying > * { opacity: 0; }
+
+/* =========================================================
+   הקורסים בנייד: חפיסת תמונות גדולות שמחליקים באצבע, ומתחתיה הפרטים בלי קופסאות
+   ========================================================= */
+.deck-dots { display: none; }
+@media (max-width: 759px) {
+  .courses { overflow: clip; }
+  .tabs {
+    gap: .75rem; height: clamp(18rem, 56vh, 25rem); height: clamp(18rem, 56svh, 25rem); margin-inline: calc(var(--side) * -1); padding-inline: var(--side);
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs .tab, .tabs .tab[aria-selected="true"] {
+    flex: 0 0 calc(100vw - 2 * var(--side) - 1.75rem); scroll-snap-align: center; scroll-snap-stop: always; border-radius: 2rem;
+    transform: scale(calc(1 - .07 * max(var(--x, 0), -1 * var(--x, 0)))); transform-origin: calc(50% + 50% * var(--x, 0)) 50%;
+  }
+  .tabs .tab img { inset: 0 -11%; width: 122%; max-width: none; transform: translateX(calc(var(--x, 0) * 8.5%)); transition: none; }
+  .tabs .tab::before, .tabs .tab[aria-selected="true"]::before { background: linear-gradient(to top, rgb(64 32 23 / .86), rgb(64 32 23 / .5) 24%, transparent 52%); }
+  :is(.a11y-size-1, .a11y-size-2, .a11y-space) .tabs .tab::before { background: linear-gradient(to top, rgb(64 32 23 / .9), rgb(64 32 23 / .66) 45%, transparent 78%); }
+  .tabs .tab > span { padding: 1.375rem 1.5rem; }
+  .tabs .tab strong, .tabs .tab[aria-selected="true"] strong { font-size: clamp(1.625rem, 7.6vw, 2rem); line-height: 1.1; }
+  .tabs .tab small { display: block; margin-top: .3125rem; font-size: 1.0625rem; line-height: 1.35; }
+
+  .deck-dots { display: flex; justify-content: center; gap: .4375rem; margin-top: 1rem; }
+  .deck-dots i { width: .5rem; height: .5rem; border-radius: 1rem; background: var(--nude-deep); opacity: .55; transition: width .45s var(--out), background-color .3s, opacity .3s; }
+  .deck-dots .is-on { width: 1.75rem; background: var(--brand); opacity: 1; }
+
+  /* הפרטים יושבים ישר על הדף. השם כבר כתוב בגדול על התמונה, ולכן הכותרת נשארת כאן רק לקוראי מסך */
+  .courses__panel { grid-template-columns: minmax(0, 1fr); margin-top: 1.125rem; }
+  .course { overflow: visible; border-radius: 0; background: none; }
+  .js .course h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .course__intro { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding: 0 0 2rem; }
+  /* קודם העובדות: מפגשים ושעות בגדול. אחריהן התיאור, ואז למי הקורס מתאים ומה מקבלים */
+  .course__text { display: grid; grid-template-columns: 1fr 1fr; gap: 0; order: 0; padding: 0; }
+  .course__text > * { grid-column: 1 / -1; }
+  .facts { display: contents; }
+  .facts div, .facts div:first-child { order: 1; display: flex; flex-direction: column; align-items: start; justify-content: start; gap: .0625rem; padding: 0; border: 0; }
+  .facts div:nth-child(2) { padding-inline-start: 1.25rem; border-inline-start: 1px solid var(--nude-deep); }
+  .facts dt { color: var(--ink-soft); font-size: 1rem; line-height: 1.4; }
+  .facts div:nth-child(-n + 2) svg { display: none; }
+  .facts div:nth-child(-n + 2) dd { color: var(--brand); font-size: clamp(1.25rem, 5.9vw, 1.5rem); line-height: 1.2; }
+  .course__text .lead { order: 2; margin-top: 1.25rem; font-size: 1.125rem; font-weight: 400; line-height: 1.55; }
+  .course__note { order: 3; width: 100%; margin-top: 1rem; }
+  .facts div:nth-child(n + 3) { order: 5; display: flex; grid-column: 1 / -1; flex-direction: row; gap: .75rem; padding: .75rem 0; border-top: 1px solid var(--nude); }
+  .facts div.facts__who:nth-child(n) { order: 4; margin-top: 1.25rem; }
+  .facts div:nth-child(n + 3) dt { flex: 0 0 5.75rem; gap: .5rem; }
+  .facts div:nth-child(n + 3) svg { width: 1.25rem; }
+  .facts div:nth-child(n + 3) dd { font-size: 1rem; font-weight: 600; line-height: 1.4; text-wrap: pretty; }
+  .course__text .btn { order: 6; min-height: 3.5rem; margin-top: .75rem; }
+
+  /* תוכנית הלימודים: כל המפגשים על ציר אחד לאורך, בלי להחליק הצידה. הציר נמתח עם הגלילה,
+     וממשיך בקו מקווקו אל הליווי שאחרי הקורס */
+  .course__plan, .after { margin-inline: calc(var(--side) * -1); padding-inline: var(--side); background: var(--blush); }
+  .course__plan { padding-block: 2rem 0; scroll-margin-top: -1rem; }
+  .course__planhead { display: block; margin-bottom: 1.25rem; }
+  .course__planhead p { margin-top: .25rem; font-size: 1rem; line-height: 1.5; }
+  .steps li, .after { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: .875rem; }
+  .steps li, .steps li:last-child { padding-bottom: 1.375rem; }
+  .steps li::before { width: 2.25rem; height: 2.25rem; font-size: 1.0625rem; }
+  .steps li:not(:last-child)::after, .steps li:last-child::after { top: 2.25rem; right: calc(1.125rem - 1px); }
+  .steps li:last-child::after { content: ""; position: absolute; bottom: 0; width: 2px; background: repeating-linear-gradient(var(--nude-deep) 0 5px, transparent 5px 10px); }
+  .steps li > div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: .75rem; }
+  .steps li > div > * { grid-column: 1 / -1; }
+  .steps h5 { padding-top: .3125rem; font-size: 1.125rem; }
+  .steps h5:has(+ .steps__time) { grid-column: 1; }
+  .steps .steps__time { grid-column: 2; margin: 0; font-size: .9375rem; white-space: nowrap; }
+  .steps p { margin-top: .125rem; font-size: 1rem; }
+  .js .steps li:not(.is-done) > div { opacity: 1; transform: none; }          /* הטקסט תמיד מוצג. רק המספר והקו מונפשים */
+  .after { align-items: start; margin-top: 0; padding-block: 0 2.5rem; border-radius: 0; }
+  .after svg { width: 2.25rem; padding: .5rem; stroke-width: 1.9; }
+  .after h3 { padding-top: .3125rem; font-size: 1.125rem; }
+  .after p { margin-top: .125rem; font-size: 1rem; }
+  .courses { padding-bottom: 0; }
+  .courses__panel { gap: 0; }
+
+  /* מעבר בין קורסים: החלפה קצרה במקום, בלי שהטקסט קופץ */
+  .js .course.is-entering .course__text, .js .course.is-entering .course__plan { animation: swap .35s ease-out; }
+  .js .course.is-entering .polish { animation: none; }
+
+  /* הציטוט: תמונה גבוהה יותר, שמתקרבת לאט עם הגלילה */
+  .quote { padding-block: 18.5rem 2.75rem; }
+  .quote__photo { height: 19.5rem; }
+  .quote__photo img { transform: translateY(calc((var(--view, .5) - .5) * 6%)) scale(calc(1.02 + .16 * var(--view, .5))); }
+}
+
+/* =========================================================
+   המסך הראשון בטלפון ובטאבלט: כמו שער של מגזין. תמונה על כל המסך, NOA בצבע ובמרקם של המחשב,
+   הכותרת והמשפט מתחתיה וחץ למטה. הקורסים עולים אחריו על דף מעוגל, שמחליק מעל התמונה
+   ========================================================= */
+.hero__down { display: none; }
+@media (max-width: 959px) and (orientation: portrait) {
+  .hero { --cover: calc(var(--svh) + 2.5rem); --p: clamp(1rem, calc(var(--box) * .054), 1.625rem); --lines: 1; --foot: calc(1rem + env(safe-area-inset-bottom));
+    /* מהתחתית כלפי מעלה: שורת הכפתורים, המשפט, הכותרת (22% מהרוחב), ומעליהם NOA */
+    --wt: calc(var(--svh) - var(--foot) - 3rem - 1.125rem - var(--p) * 1.4 * var(--lines) - .75rem - var(--box) * .22 - 1.125rem - var(--oh));
+  }
+  :is(.a11y-size-1, .a11y-size-2, .a11y-font, .a11y-space) .hero { --lines: 2; }
+  .hero__stage { min-height: calc(var(--svh) + 2rem); padding: 0; }
+  .courses { position: relative; z-index: 1; margin-top: -2rem; padding-top: 2.5rem; border-radius: 2rem 2rem 0 0; }
+
+  .hero__photo { inset: 0 0 auto; height: var(--cover); clip-path: none; overflow: hidden; background: #C9A698; }
+  .hero__photo img { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 0; transform: none; transform-origin: 50% 35%; }
+  .hero__photo img:is([src*="nude"], [src*="dots"]) { top: -13%; height: 113%; }      /* הציפורניים נמוכות יותר בצילום. מרימים אותן מעל המילה */
+  .hero__photo img:first-child { animation: settle 5s var(--out) backwards; }
+  .hero__photo img.is-in { animation: varnish 1.6s var(--brush) both, settle 5s var(--out) both; }
+  .hero__photo::before { left: -45%; width: 45%; }
+  .hero__photo::after { z-index: 2; }
+  .hero__shine { left: 0; top: 0; width: 100%; height: 34%; }
+  /* למעלה בהיר, כדי שהסרגל ייקרא על כל תמונה. למטה גוון חם מאחורי האותיות */
+  .hero__stage::before {
+    content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: var(--cover); pointer-events: none;
+    background: linear-gradient(rgb(255 246 241 / .95), rgb(255 246 241 / .82) 3.25rem, rgb(255 246 241 / .4) 6rem, transparent 9.5rem),
+                linear-gradient(transparent 34%, rgb(125 78 63 / .34) 52%, rgb(102 58 45 / .84) 76%, rgb(96 54 42 / .9));
+  }
+  .hero__letters { z-index: 2; }
+  .hero__o { display: block; animation-delay: .15s; }
+  .hero__pause { z-index: 3; }
+
+  .hero__down {
+    position: absolute; z-index: 3; left: 4.75rem; top: calc(var(--svh) - var(--foot) - 3rem); display: grid; place-items: center; width: 3rem; height: 3rem;
+    border: 1.5px solid rgb(255 255 255 / .8); border-radius: 50%; background: rgb(255 255 255 / .16); color: #fff;
+    animation: enter .7s 1.2s var(--out) backwards; transition: opacity .3s, visibility .3s;
+  }
+  .hero__down.is-gone:not(:focus-visible) { opacity: 0; visibility: hidden; }
+  .hero__down svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; animation: beckon 2.2s 2.2s ease-in-out infinite; }
+  .hero__down.is-gone svg { animation-play-state: paused; }
+  .hero__down:active { scale: .94; }
+  .hero__down:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+  /* הטקסט יושב על תחתית המסך, באותו קו של שורת הכפתורים שמופיעה אחר כך בגלילה */
+  .hero__text { position: absolute; z-index: 3; top: 0; inset-inline: calc((var(--full) - var(--box)) / 2); height: calc(var(--svh) - var(--foot)); padding: 0; display: flex; flex-direction: column; justify-content: end; color: #fff; pointer-events: none; }
+  .hero__text a { pointer-events: auto; }
+  .hero h1 { color: #FFF6F0; }
+  .hero__text > p { margin-top: .75rem; font-size: var(--p); }
+  .hero__actions { margin: 1.125rem 0 0; margin-inline-end: calc(8.25rem - (var(--full) - var(--box)) / 2); }          /* משמאל נשאר מקום לחץ ולנגישות */
+  .hero__actions .btn { max-width: 24rem; min-height: 3rem; padding: .25rem 1rem .375rem; background: #FFF6F0; color: #5F3528; font-size: 1.0625rem; }
+  .hero__actions .btn--go { justify-content: center; }
+  .hero__actions .btn--go svg { display: none; }
+}
+/* מסך נמוך (אייפון SE): מרימים את הציפורניים עוד קצת, כדי שהמילה לא תכסה אותן */
+@media (max-width: 959px) and (max-height: 600px) and (orientation: portrait) { .hero__photo img:is([src*="nude"], [src*="dots"]) { top: -21%; height: 121%; } }
+@keyframes beckon { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(.3125rem); } }
+@media (prefers-reduced-transparency: reduce) { .hero__down { background: #7D4E3F; } }
+
+/* =========================================================
+   טלפון: סרגל, תנועה, גלריה וטופס
+   ========================================================= */
+@media (max-width: 759px) {
+  /* קצה מעוגל של מסך או מצלמה במצב שוכב */
+  :root { --edge: max(1.25rem, 5vw, env(safe-area-inset-left), env(safe-area-inset-right)); }
+  html { scroll-padding-top: 4.25rem; }
+
+  /* הסרגל: פס דק. נעלם כשקוראים למטה, חוזר בגלילה קטנה למעלה, ובפרטי הקורס מציג את שלושת הקורסים */
+  .top { --in: .75rem; gap: .5rem; transition: transform .35s var(--out); }
+  .top.is-floating { transform: translateY(0); }
+  .top.is-tucked:not(:focus-within), .is-typing .top { transform: translateY(-5.5rem); }
+  .top.is-floating .top__bar { inset: .5rem var(--in); border-radius: 1rem; background: rgb(255 252 250 / .88); }
+  .top__logo { padding-inline-end: .25rem; }
+  .top__logo img { transition: scale .35s var(--out); transform-origin: 100% 50%; }
+  .top.is-floating .top__logo img { scale: .84; }
+  .top.is-floating .top__logo { transform: translateX(calc(var(--shift) * -1 + .25rem)); }
+  .top.is-floating .top__nav { transform: translateX(calc(var(--shift) - .75rem)); }
+  .top__nav, .top .top__nav { gap: 0; }
+  .top__nav a { padding: .5625rem clamp(.4375rem, 2.5vw, .75rem); }
+  .top__nav a::after { z-index: -1; inset: .375rem 0; height: auto; border-radius: .6875rem; background: rgb(230 202 190 / .62); transform: scale(.86); opacity: 0; transition: transform .3s var(--out), opacity .25s; }
+  .top__nav a[aria-current]::after { opacity: 1; }
+  .top__nav .long, .top.is-courses .top__nav a:not(.wide) { display: none; }
+  .top__nav .short { display: inline; }
+  .top.is-courses .top__nav .wide { display: block; animation: swap .3s ease-out; }
+  .top.is-courses .top__nav { gap: .25rem; }
+
+  /* הקלדה: הכפתורים הצפים לא יושבים מעל המקלדת */
+  .is-typing :is(.a11y-open, .to-top) { visibility: hidden; }
+
+  /* נועה: התמונה גדולה יותר, וקו דק מפריד בין שני המספרים */
+  .about { grid-template-columns: minmax(0, 1fr) 61%; column-gap: 1rem; }
+  .about__facts { gap: 1.25rem; }
+  .about__facts li + li { padding-top: 1.5rem; border-top: 1px solid var(--nude-deep); }
+
+  /* כניסות קצרות, כדי שגלילה מהירה לא תפגוש מקום ריק */
+  .js .about > :not(.about__photo, .is-in) { transform: translateY(.5rem); }
+  .about > .is-in:not(.about__photo) { transition: opacity .4s, transform .45s var(--out); }
+  .about__photo.is-in img { transition: clip-path .7s var(--brush), transform .9s var(--out); }
+  .js .contact:not(.is-in) .contact__card { transform: translateY(1rem); }
+  .contact.is-in .contact__card { transition: opacity .35s, transform .5s var(--out); }
+  .quote { --pace: .4; }
+
+  /* צפייה בתמונה: על כל רוחב המסך, הולכת עם האצבע */
+  .viewer { overflow: hidden; --dim: 1; }
+  .viewer::backdrop { background: #2F201B; opacity: var(--dim, 1); }
+  .viewer figure { padding: 4.5rem 0 6.5rem; touch-action: pinch-zoom; }
+  .viewer img { max-width: 100vw; max-height: calc(100vh - 13.5rem); max-height: calc(100svh - 13.5rem); border-radius: 0; will-change: transform; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .viewer figcaption { padding-inline: 1.25rem; text-align: center; opacity: var(--dim, 1); }
+  .viewer__btn { z-index: 1; }
+  .viewer__close { top: calc(1rem + env(safe-area-inset-top)); }
+  .viewer__prev { right: calc(50% - 7rem); }
+  .viewer__next { left: calc(50% - 7rem); }
+  .viewer__count { position: absolute; bottom: calc(1.25rem + env(safe-area-inset-bottom)); inset-inline: 0; z-index: 0; display: grid; place-items: center; max-width: none; height: 3rem; font-size: 1rem; pointer-events: none; }
+
+  /* הטופס: אפשרויות נוחות לאצבע, ותצוגה קצרה של ההודעה מעל הכפתור */
+  .contact { padding-block: 2.5rem 3rem; }
+  .contact__card { margin-inline: -.375rem; }
+  .pick span { min-height: 3.125rem; padding-inline: .25rem; font-size: clamp(.9375rem, 3.9vw, 1.0625rem); }
+  .picks { gap: .625rem .5rem; }
+  .form { scroll-margin-top: 1rem; }
+  .js .preview--phone { display: block; margin-top: .875rem; }
+  .preview__label { color: var(--taupe-dark); font-size: .9375rem; }
+  .preview--phone .preview__bubble { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; padding: .625rem .875rem .6875rem; background: #F2E0D8; font-size: 1rem; line-height: 1.45; }
+  .foot__links { gap: 0 1.5rem; }
+  .foot__links li:first-child { flex: 0 0 100%; display: flex; justify-content: center; }
+}
+@keyframes swap { from { opacity: 0; } }

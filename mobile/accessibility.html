@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>הצהרת נגישות | Nails by Noa</title>
+  <meta name="description" content="התאמות הנגישות באתר של Nails by Noa, ואיך לפנות אם משהו לא עובד.">
+  <meta name="theme-color" content="#F7ECE6">
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="preload" href="fonts/Discovery_Fs-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Discovery_Fs-Black.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // מחיל העדפות נגישות שמורות לפני שהדף מצויר. ראו js/a11y.js
+    (function (r) {
+      r.classList.add("js");
+      try {
+        var p = JSON.parse(localStorage.getItem("noa-a11y")) || {};
+        if (p.size) r.classList.add("a11y-size-" + p.size);
+        Object.keys(p).forEach(function (k) { if (p[k] === true) r.classList.add("a11y-" + k); });
+      } catch (e) { /* אין העדפות */ }
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">לדלג לתוכן</a>
+  <div class="page">
+    <header><a class="page__logo" href="index.html" aria-label="Nails by Noa, לעמוד הראשי"><img src="images/logo-mark-brand.webp" alt="" width="182" height="160"></a></header>
+    <main id="main" tabindex="-1">
+      <h1>הצהרת נגישות</h1>
+      <p>חשוב לי שכל אחת תוכל להשתמש באתר בנוחות, גם עם מוגבלות. ההתאמות נעשו לפי הנחיות WCAG ברמה AA, שעליהן מבוסס התקן הישראלי לנגישות אתרים (ת"י 5568).</p>
+
+      <h2>מה יש באתר</h2>
+      <ul>
+        <li>תפריט נגישות עם הגדלת התצוגה, ניגודיות גבוהה, גופן קריא, ריווח, גווני אפור, הדגשת קישורים וכותרות, ואפשרות לבטל אנימציות.</li>
+        <li>אפשר לעבור על כל האתר עם המקלדת, ולדלג ישר לתוכן.</li>
+        <li>כותרות, כפתורים ושדות מסומנים לקוראי מסך, ולתמונות התוכן יש תיאור.</li>
+        <li>אפשר לעצור כל תמונה שמתחלפת לבד. מי שביקשה במכשיר שלה פחות תנועה תקבל דף בלי אנימציות.</li>
+        <li>האתר מתאים לטלפון, לטאבלט ולמחשב.</li>
+      </ul>
+
+      <h2>מה עוד לא מושלם</h2>
+      <p>האתר נבדק בבדיקות אוטומטיות ובשימוש במקלדת. הוא עוד לא נבדק על ידי מורשה נגישות ועם כל קוראי המסך, ולכן ייתכן שתיתקלי בחלק שלא עובד טוב.</p>
+
+      <h2>נתקלת בבעיה?</h2>
+      <p>כתבי לי בווטסאפ או התקשרי, <a href="https://wa.me/972538918091" target="_blank" rel="noopener"><bdi dir="ltr">053-891-8091</bdi><span class="sr"> (ווטסאפ, נפתח בחלון חדש)</span></a>. כדאי לצרף מה ניסית לעשות ובאיזה מכשיר.</p>
+      <p>יש לך שאלה על הנגישות של המקום שבו מתקיימים הקורסים? כתבי לי לפני ההרשמה.</p>
+
+      <p class="small">ההצהרה עודכנה ב-24 בדצמבר 2026.</p>
+      <a class="btn" href="index.html"><span>חזרה לאתר</span></a>
+    </main>
+  </div>
+  <script src="js/a11y.js" defer></script>
+</body>
+</html>

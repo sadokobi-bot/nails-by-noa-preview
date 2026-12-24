@@ -15,7 +15,7 @@
   var top = $(".top");
   var phone = window.matchMedia("(max-width: 959px)");
 
-  var strip = hero.querySelector(".hero__courses"), slipMax = 0;
+  var strip = hero.querySelector(".hero__courses"), slipMax = 0, letters = hero.querySelector(".hero__letters"), down = hero.querySelector(".hero__down");
 
   function measure() {
     ["--slip", "--linger"].forEach(function (k) { hero.style.removeProperty(k); });
@@ -25,7 +25,9 @@
   }
 
   /* ---------- התמונות מתחלפות באות O ---------- */
-  var EVERY = 3400;                       // כל כמה זמן מתחלפת תמונה, באלפיות שנייה
+  // בטלפון התמונה ממלאת את כל המסך (שער), ולכן היא מתחלפת לאט יותר
+  var cover = window.matchMedia("(max-width: 959px) and (orientation: portrait)");
+  function every() { return cover.matches ? 4600 : 3400; }     // כל כמה זמן מתחלפת תמונה, באלפיות שנייה
   var box = hero.querySelector(".hero__photo"), shine = box.querySelector(".hero__shine");
   var pause = $("#hero-pause"), slides = [photo], at = 0, timer = 0;
 
@@ -55,7 +57,7 @@
     var away = r.bottom < 80 || r.top > window.innerHeight - 40;
     var resting = away || document.hidden || pause.classList.contains("is-paused");
     if (!resting && slides.length > 1) nextSlide();
-    timer = setTimeout(tickSlides, EVERY);
+    timer = setTimeout(tickSlides, every());
   }
   function startSlides() {
     var net = navigator.connection;
@@ -81,6 +83,12 @@
       hero.style.setProperty("--slip", Math.min(slipMax, y * .4).toFixed(1) + "px");
       hero.style.setProperty("--linger", clamp((strip.getBoundingClientRect().top - 84) / 80, 0, 1).toFixed(2));   // נמוג לפני שהוא מגיע לסרגל העליון
     }
+    // בטלפון התמונה נשארת מעט מאחור, והדף עם ההסברים מחליק מעליה
+    if (!calm.matches && y < window.innerHeight * 1.2) {
+      box.style.transform = cover.matches ? "translateY(" + (y * .3).toFixed(1) + "px)" : "";
+      letters.style.transform = cover.matches ? "translateY(" + (y * .12).toFixed(1) + "px)" : "";
+    }
+    down.classList.toggle("is-gone", y > 40);      // החץ סיים את התפקיד שלו
     top.classList.toggle("is-floating", y > 24);
   }
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -580,6 +588,7 @@
   }
 
   if (!("IntersectionObserver" in window)) {
+    $("#start").classList.add("is-met");
     all(".steps li").forEach(function (li) { li.classList.add("is-done"); });
     all(".about > *, .works, .contact").forEach(function (el) { el.classList.add("is-in"); });
     $("#course-tabs").classList.add("is-open");
@@ -594,6 +603,10 @@
     }, options);
     els.forEach(function (el) { io.observe(el); });
   }
+
+  // הכותרת, המשפט והכפתור נכנסים כשהם עולים למסך
+  if (calm.matches) $("#start").classList.add("is-met");
+  else once([$("#start")], { rootMargin: "100000px 0px -16% 0px" }, function (el) { el.classList.add("is-met"); });
 
   // התמונה שלו מתחילה מוסתרת, והדפדפן היה מעכב את הטעינה. לכן טוענים אותה מיד אחרי הדף
   window.addEventListener("load", function () { $("#about img").loading = "eager"; });

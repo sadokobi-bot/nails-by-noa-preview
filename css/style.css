@@ -1039,3 +1039,55 @@ html.a11y-still { scroll-behavior: auto; }
   .quote__photo { height: 21rem; }
   .quote__photo img { transform: translateY(calc((var(--view, .5) - .5) * 6%)) scale(calc(1.02 + .16 * var(--view, .5))); }
 }
+
+/* =========================================================
+   המסך הראשון בטלפון ובטאבלט: כמו שער של מגזין. תמונה על כל המסך, NOA וחץ למטה, בלי הסברים.
+   הכותרת, המשפט והכפתור עולים אחריו על דף מעוגל, שמחליק מעל התמונה
+   ========================================================= */
+.hero__down { display: none; }
+@media (max-width: 959px) and (orientation: portrait) {
+  .hero { --cover: calc(var(--svh) + 2.5rem); --wt: calc(var(--svh) - var(--oh) - 6.25rem); }
+  .hero__stage { padding: var(--svh) 0 0; }
+
+  .hero__photo { inset: 0 0 auto; height: var(--cover); clip-path: none; overflow: hidden; background: #C9A698; }
+  .hero__photo img { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 0; transform: none; transform-origin: 50% 35%; }
+  .hero__photo img:first-child { animation: settle 5s var(--out) backwards; }
+  .hero__photo img.is-in { animation: varnish 1.6s var(--brush) both, settle 5s var(--out) both; }
+  .hero__photo::before { left: -45%; width: 45%; }
+  .hero__photo::after { z-index: 2; }
+  .hero__shine { left: 0; top: 0; width: 100%; height: 34%; }
+  /* למעלה בהיר, כדי שהסרגל ייקרא על כל תמונה. למטה גוון חם מאחורי האותיות */
+  .hero__stage::before {
+    content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: var(--cover); pointer-events: none;
+    background: linear-gradient(rgb(255 246 241 / .95), rgb(255 246 241 / .82) 3.25rem, rgb(255 246 241 / .4) 6rem, transparent 9.5rem),
+                linear-gradient(transparent 40%, rgb(125 78 63 / .34) 62%, rgb(109 64 50 / .74) 92%);
+  }
+  .hero__letters { z-index: 2; }
+  .hero__ink { fill: #FFF6F0; }
+  .hero__o { display: block; animation-delay: .15s; }
+  .hero__pause { z-index: 3; }
+
+  .hero__down {
+    position: absolute; z-index: 3; left: 50%; top: calc(var(--svh) - 4.875rem); display: grid; place-items: center; width: 3.5rem; height: 3.5rem; margin-left: -1.75rem;
+    border: 1.5px solid rgb(255 255 255 / .8); border-radius: 50%; background: rgb(255 255 255 / .2); color: #fff; -webkit-backdrop-filter: blur(.5rem); backdrop-filter: blur(.5rem);
+    animation: enter .7s 1.2s var(--out) backwards; transition: opacity .3s, visibility .3s;
+  }
+  .hero__down.is-gone:not(:focus-visible) { opacity: 0; visibility: hidden; }
+  .hero__down svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; animation: beckon 2.2s 2.2s ease-in-out infinite; }
+  .hero__down:active { scale: .94; }
+  .hero__down:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+  .hero__text {
+    z-index: 4; width: auto; margin: 0; padding: 2.5rem calc((var(--full) - var(--box)) / 2) 1.25rem; scroll-margin-top: 0;
+    border-radius: 2rem 2rem 0 0; background: linear-gradient(#FBF5F1, var(--blush));
+  }
+  .hero__text:focus { outline: none; }
+  /* הטקסט נכנס כשמגיעים אליו, ולא בטעינה כשהוא עוד מתחת למסך */
+  .js .hero__text:not(.is-met) :is(.hero__line, p, .hero__actions) { animation: none; opacity: 0; }
+  .hero__line { animation-delay: .05s; }
+  .hero__line + .hero__line { animation-delay: .2s; }
+  .hero__text > p { animation-delay: .35s; }
+  .hero__actions { animation-delay: .45s; }
+}
+@keyframes beckon { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(.3125rem); } }
+@media (prefers-reduced-transparency: reduce) { .hero__down { background: #7D4E3F; -webkit-backdrop-filter: none; backdrop-filter: none; } }

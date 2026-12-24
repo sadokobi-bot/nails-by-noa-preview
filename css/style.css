@@ -2,23 +2,14 @@
    Nails by Noa, דף נחיתה
    צבעים, פונט ומידות מוגדרים בחלק הראשון. השאר לפי סדר הדף.
 
-   פונט: Discovery_Fs (פונטשוק), פונט מסחרי.
-   כרגע הוא נטען מהמחשב שבו הוא מותקן, ולכן במכשיר אחר יוצג פונט חלופי.
-   לפני העלאה לאוויר: לרכוש רישיון web, לשים את קובצי ה-woff2 בתיקיית fonts
-   ולהסיר את סימני ההערה מהשורות של url בהמשך.
+   פונט: Discovery_Fs (פונטשוק), פונט מסחרי ברישיון אתרים של בעל האתר.
+   הקבצים בתיקיית fonts, ונטענים משם בכל מכשיר.
    ========================================================= */
-@font-face { font-family: "Assistant"; font-weight: 700; font-display: swap; src: url("../fonts/Assistant-700.woff") format("woff"); }
-@font-face { font-family: "Assistant"; font-weight: 800; font-display: swap; src: url("../fonts/Assistant-800.woff") format("woff"); }
-@font-face { font-family: "Assistant"; font-weight: 250; font-display: swap; src: url("../fonts/Assistant-250.woff") format("woff"); }
-@font-face { font-family: "Assistant"; font-weight: 300; font-display: swap; src: url("../fonts/Assistant-300.woff") format("woff"); }
-@font-face { font-family: "Assistant"; font-weight: 500; font-display: swap; src: url("../fonts/Assistant-500.woff") format("woff"); }
-@font-face { font-family: "Assistant"; font-weight: 400; font-display: swap; src: url("../fonts/Assistant-400.woff") format("woff"); }
-@font-face { font-family: "Assistant"; font-weight: 600; font-display: swap; src: url("../fonts/Assistant-600.woff") format("woff"); }
-@font-face { font-family: "Discovery"; font-weight: 200; font-display: swap; src: local("Discovery_Fs Extra-light"), local("Discovery_Fs-Extralight") /*, url("../fonts/Discovery_Fs-Extralight.woff2") format("woff2") */; }
-@font-face { font-family: "Discovery"; font-weight: 300; font-display: swap; src: local("Discovery_Fs Light"), local("Discovery_Fs-Light") /*, url("../fonts/Discovery_Fs-Light.woff2") format("woff2") */; }
-@font-face { font-family: "Discovery"; font-weight: 400; font-display: swap; src: local("Discovery_Fs Regular"), local("Discovery_Fs-Regular") /*, url("../fonts/Discovery_Fs-Regular.woff2") format("woff2") */; }
-@font-face { font-family: "Discovery"; font-weight: 600; font-display: swap; src: local("Discovery_Fs Demi-bold"), local("Discovery_Fs-Demibold") /*, url("../fonts/Discovery_Fs-Demibold.woff2") format("woff2") */; }
-@font-face { font-family: "Discovery"; font-weight: 800; font-display: swap; src: local("Discovery_Fs Black"), local("Discovery_Fs-Black") /*, url("../fonts/Discovery_Fs-Black.woff2") format("woff2") */; }
+@font-face { font-family: "Discovery"; font-weight: 200; font-display: swap; src: url("../fonts/Discovery_Fs-Extralight.woff2") format("woff2"); }
+@font-face { font-family: "Discovery"; font-weight: 300; font-display: swap; src: url("../fonts/Discovery_Fs-Light.woff2") format("woff2"); }
+@font-face { font-family: "Discovery"; font-weight: 400; font-display: swap; src: url("../fonts/Discovery_Fs-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Discovery"; font-weight: 600; font-display: swap; src: url("../fonts/Discovery_Fs-Demibold.woff2") format("woff2"); }
+@font-face { font-family: "Discovery"; font-weight: 800; font-display: swap; src: url("../fonts/Discovery_Fs-Black.woff2") format("woff2"); }
 
 :root {
   --paper: #FFFFFF;

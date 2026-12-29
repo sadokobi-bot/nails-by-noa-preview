@@ -507,6 +507,25 @@
 
   if (!narrow.matches) courses.forEach(function (c) { c.querySelector(".steps").tabIndex = 0; });
 
+  /* ---------- טלפון: תוכנית הלימודים נפתחת ונסגרת ---------- */
+  // הכפתור מוסתר במחשב, ושם התוכנית תמיד פתוחה. העיצוב והתנועה ב-style.css
+  var planBox = $("#courses"), planKeys = courses.map(function (c) {
+    var plan = c.querySelector(".course__plan"), head = plan.querySelector(".course__planhead"), name = head.querySelector("h4"), body = plan.querySelector(".plan-body"), box = document.createElement("div");
+    body.id = c.id + "-body";
+    box.className = "plan-toggle";
+    box.innerHTML = '<button type="button" aria-expanded="false" aria-controls="' + body.id + '" aria-labelledby="' + name.id + '" aria-describedby="' + c.id + '-sum"></button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg><small id="' + c.id + '-sum">' + plan.dataset.sum + "</small>";
+    name.after(box);
+    var key = box.querySelector("button");
+    key.addEventListener("click", function () {
+      planBox.style.setProperty("--count", plan.querySelectorAll(".steps li").length);      // הלב של הליווי נכנס אחרי השלב האחרון
+      var on = planBox.classList.toggle("is-plan-open");
+      // כשהשורה נמוכה במסך הדף מלווה אותה למעלה, כדי שהפתיחה תיראה ולא תקרה מתחת לקצה
+      if (on && head.getBoundingClientRect().top > window.innerHeight * .4) glide(plan, c.id);
+      planKeys.forEach(function (k) { k.setAttribute("aria-expanded", String(on)); });
+    });
+    return key;
+  });
+
   /* ---------- העבודות: מניפה שמסתובבת לאט, ואפשר לגרור אותה ---------- */
   (function () {
     var box = $("#works"), list = $(".works__grid"), cards = Array.prototype.slice.call(list.children), n = cards.length;

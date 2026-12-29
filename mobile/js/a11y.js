@@ -104,8 +104,8 @@
   /* ---------- חזרה למעלה ---------- */
   var up = document.querySelector(".to-top"), foot = document.querySelector(".foot"), form = document.querySelector("#contact");
   if (!up) return;
-  var narrow = window.matchMedia("(max-width: 959px)");
-  var sticky = document.querySelector("#sticky"), due = 0, was = window.scrollY, back = false;
+  var narrow = window.matchMedia("(max-width: 959px)"), cover = window.matchMedia("(max-width: 959px) and (orientation: portrait)");
+  var hero = document.querySelector(".hero"), sticky = document.querySelector("#sticky"), due = 0, was = window.scrollY, back = false;
   function place() {
     due = 0;
     var H = window.innerHeight, y = window.scrollY, all = document.documentElement.scrollHeight - H;
@@ -118,6 +118,7 @@
     up.classList.toggle("is-on", y > H * .9 && !typing && wanted);
     // בטלפון הכול בשורה אחת: "השאירי פרטים" מתקצר ומפנה מקום לחץ
     if (sticky) sticky.classList.toggle("is-short", narrow.matches && up.classList.contains("is-on"));
+    open.classList.toggle("is-cover", cover.matches && !!hero && y < 40);          // שקוף רק כל עוד הוא על צילום הפתיחה, לפני שדף הקורסים עולה
     open.classList.toggle("is-above", !narrow.matches && up.classList.contains("is-on"));   // במחשב כפתור הנגישות עולה ומפנה מקום
     open.classList.toggle("is-aside", !!typing);
     [up, open].forEach(function (b) { b.style.setProperty("--lift", below + "px"); });

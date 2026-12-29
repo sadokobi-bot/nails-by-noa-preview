@@ -860,6 +860,7 @@ html:not(.js) .preview { display: none; }
   .to-top, .a11y-open { bottom: calc(1rem + env(safe-area-inset-bottom)); width: 3rem; height: 3rem; background: rgb(255 250 247 / .94); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .to-top { left: 4.75rem; }
   .a11y-open { transition: transform .35s var(--out), width .3s var(--out), left .3s var(--out), border-radius .3s, background-color .25s, color .25s; }
+  .a11y-open.is-cover { border: 1px solid rgb(255 255 255 / .55); background: rgb(24 14 10 / .25); color: #fff; box-shadow: none; }
   .a11y-open.is-aside { left: 0; width: 1.75rem; border-radius: 0 1rem 1rem 0; border-inline-end-width: 0; }
   .a11y-open.is-aside svg { width: 1.125rem; }
   .a11y-open::before { content: ""; position: absolute; inset: 0 -.875rem 0 0; }        /* גם הלשונית הצרה נוחה ללחיצה */
@@ -1038,43 +1039,63 @@ html.a11y-still { scroll-behavior: auto; }
 }
 
 /* =========================================================
-   הפתיחה בטלפון (ובטאבלט לאורך): קומפוזיציה אנכית על הרקע הבהיר של המחשב.
-   ה-O הוא מדליון גבוה שבו מתחלפים הצילומים, וה-N וה-A קטנות יותר ויושבות לצידו על אותו קו בסיס.
-   הכול נגזר מ---box, רוחב הגוש. 1862 יחידות ציור = הרוחב של N, O מורחבת ו-A
+   הפתיחה בטלפון (ובטאבלט לאורך): צילומים מתחלפים על כל המסך, השחרה אחידה מעליהם,
+   ובמרכז NOA, הכותרת בשורה אחת קטנה ברוחב שלה, והכפתור. הקורסים עולים על דף מעוגל שמחליק מעל הצילום
    ========================================================= */
+.hero__down { display: none; }
 @media (max-width: 959px) and (orientation: portrait) {
   .hero {
-    --box: min(calc(var(--full) - 2 * var(--edge)), calc(var(--svh) * .52));      /* במסך נמוך הגוש צר יותר, כדי שהכפתור והקורסים ייראו */
-    --in-x: calc((var(--full) - var(--box)) / 2);
-    --w: calc(var(--box) * .8335); --lh: calc(var(--box) * .391);                 /* N ו-A */
-    --wl: calc(var(--in-x) + var(--box) * .0811);
-    --oh: calc(var(--box) * .74); --ow: calc(var(--box) * .4082);                  /* O */
-    --ol: calc(var(--wl) + var(--box) * .2293); --ry: calc(var(--ow) * .5);
-    --wt: calc(var(--head) + clamp(.5rem, 2.4vh, 1.5rem));
+    --box: min(calc(var(--full) * .78), calc(var(--svh) * .5));                   /* רוחב המילה והכותרת */
+    --w: calc(var(--box) * 1.0197); --oh: calc(var(--w) * .4691); --ry: calc(var(--w) * .11);
+    --wl: calc((var(--full) - var(--box)) / 2 - var(--w) * .0129);
+    --wt: calc(var(--svh) * .43);
+    --cover: calc(var(--svh) + 2.5rem);
   }
-  .hero__stage { padding: calc(var(--wt) + var(--oh)) 0 clamp(1rem, 3.4vh, 2rem); }
-  .hero__letters { top: calc(var(--wt) + var(--oh) - var(--lh)); height: var(--lh); }
-  #fade stop:nth-child(2) { stop-color: #E6C5BB; }
-  #fade stop:last-child { stop-color: #EACDC2; }                                  /* כהה מעט מהמחשב, כדי שה-A הקטנה לא תיבלע ברקע */
-  .hero__photo img:is([src*="nude"], [src*="dots"]) { transform: translate(-50%, -54%); }      /* הציפורניים נמוכות יותר בצילום */
-  /* כניסה: הצילום נמרח בתוך ה-O, והאותיות נפתחות ממנה לשני הצדדים */
-  .hero__photo { background: #F1DDD4; }
-  .hero__photo::after { content: none; }
-  .hero__photo:not(:has(.is-in)) img:first-child { animation: brush 1.1s .15s var(--brush) backwards; }
-  .hero__n { transform: translateX(-171px); animation: part-n 1.1s .35s var(--out) backwards; }
-  .hero__a { transform: translateX(171px); animation: part-a 1.1s .35s var(--out) backwards; }
+  .hero__stage { min-height: calc(var(--svh) + 2rem); padding: calc(var(--wt) + var(--oh)) 0 0; background: #3A231B; }
+  .courses { position: relative; z-index: 1; margin-top: -2rem; padding-top: 2.5rem; border-radius: 2rem 2rem 0 0; }
 
-  .hero__text { padding-top: clamp(1.375rem, 4.2vh, 2.125rem); }
-  .hero h1 { width: 86%; margin-inline: auto; }
-  .hero__text > p { margin-top: clamp(.75rem, 2vh, 1rem); color: var(--ink-soft); font-size: clamp(1rem, calc(var(--box) * .049), 1.5rem); }
-  .hero__actions { justify-content: center; margin-top: clamp(1.125rem, 3.2vh, 1.625rem); }
-  .hero__actions .btn { flex: 0 0 auto; width: min(16.5rem, 100%); min-height: 3.5rem; font-size: 1.125rem; }
-  .hero__actions .btn--go { padding-inline: 1.625rem .4375rem; }
-  .hero__actions .btn--go svg { width: 2.625rem; padding: .625rem; }
+  .hero__photo { inset: 0 0 auto; height: var(--cover); clip-path: none; overflow: hidden; }
+  .hero__photo img { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 0; transform: none; transform-origin: 50% 35%; }
+  .hero__photo img:is([src*="nude"], [src*="dots"]) { top: -13%; height: 113%; }          /* הציפורניים נמוכות יותר בצילום */
+  .hero__photo:not(:has(.is-in)) img:first-child { animation: settle 5s var(--out) backwards; }
+  .hero__photo img.is-in { animation: melt 1.4s ease-in-out both, settle 5.5s var(--out) both; -webkit-mask-image: none; mask-image: none; }
+  .hero__photo::before, .hero__photo::after, .hero__shine { content: none; display: none; }
+  /* ההשחרה: אחידה על כל הצילום, ומעט עמוקה יותר מאחורי הסרגל ומאחורי הטקסט */
+  .hero__stage::before {
+    content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: var(--cover); pointer-events: none;
+    background: linear-gradient(rgb(24 14 10 / .42), transparent 8rem), radial-gradient(120% 34% at 50% 66%, rgb(24 14 10 / .34), transparent), rgb(24 14 10 / .4);
+  }
+  .hero__letters { z-index: 2; }
+  .hero__o { display: block; animation-delay: .15s; }
+  .hero__pause { z-index: 3; }
+
+  .hero__text { z-index: 3; width: auto; padding-top: clamp(.875rem, 2.4vh, 1.25rem); color: #fff; pointer-events: none; }
+  .hero__text a { pointer-events: auto; }
+  .hero h1 { color: #fff; font-size: max(1rem, calc(var(--box) * .068)); font-weight: 600; line-height: 1.35; white-space: nowrap; animation: enter .7s .6s var(--out) backwards; }
+  .hero h1 .sr { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: inherit; }
+  .hero__line, .hero__text > p { display: none; }
+  .hero__actions { justify-content: center; margin-top: clamp(1.25rem, 3.8vh, 2rem); }
+  .hero__actions .btn { flex: 0 0 auto; min-height: 3.125rem; padding: .25rem 2rem .375rem; background: #FFF6F0; color: #5F3528; font-size: 1.0625rem; }
+  .hero__actions .btn--go { justify-content: center; padding-inline: 2rem; }
+  .hero__actions .btn--go svg { display: none; }
+
+  .hero__down { position: absolute; z-index: 3; left: calc(50% - 1.5rem); top: calc(var(--svh) - 4rem - env(safe-area-inset-bottom)); display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; color: #fff; animation: enter .7s 1.2s var(--out) backwards; transition: opacity .3s, visibility .3s; }
+  .hero__down.is-gone:not(:focus-visible) { opacity: 0; visibility: hidden; }
+  .hero__down svg { width: 1.625rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; animation: beckon 2.4s 2.2s ease-in-out infinite; }
+  .hero__down.is-gone svg { animation-play-state: paused; }
+  .hero__down:focus-visible { outline: 3px solid #fff; outline-offset: -2px; }
+
+  /* הסרגל לבן כל עוד הוא על הצילום */
+  .top:not(.is-floating), .top:not(.is-floating) .top__nav a { color: #fff; }
+  .top__logo img { filter: brightness(0) invert(1); transition: filter .3s, scale .35s var(--out); }
+  .top.is-floating .top__logo img { filter: none; }
+  .top:not(.is-floating) :focus-visible { outline-color: #fff; }
+
+  /* טקסט מוגדל או גופן אחר: הכותרת נשברת לשתי שורות במקום לצאת מהמסך */
+  :is(.a11y-size-1, .a11y-size-2, .a11y-font, .a11y-space) .hero h1 { width: auto; padding-inline: 1.25rem; white-space: normal; text-wrap: balance; }
 }
-@media (max-width: 359px) { .a11y-open:not(.is-aside) { left: .25rem; bottom: calc(1.25rem + env(safe-area-inset-bottom)); width: 2.5rem; height: 2.5rem; } .a11y-open:not(.is-aside)::before { content: ""; inset: -.25rem; } }          /* לא נוגע בכותרת הקורסים שמציצה */
-@keyframes part-n { from { opacity: 0; transform: translateX(120px); } }
-@keyframes part-a { from { opacity: 0; transform: translateX(-120px); } }
+@keyframes melt { from { opacity: 0; } }
+@keyframes beckon { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(.3125rem); } }
 
 /* =========================================================
    טלפון: סרגל, תנועה, גלריה וטופס

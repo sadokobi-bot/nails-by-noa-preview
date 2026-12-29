@@ -16,7 +16,7 @@
   var phone = window.matchMedia("(max-width: 959px)"), narrow = window.matchMedia("(max-width: 759px)");
   var courses = all(".course"), open = -1, ride = 0;
 
-  var strip = hero.querySelector(".hero__courses"), slipMax = 0;
+  var strip = hero.querySelector(".hero__courses"), slipMax = 0, down = hero.querySelector(".hero__down");
 
   function measure() {
     ["--slip", "--linger"].forEach(function (k) { hero.style.removeProperty(k); });
@@ -26,7 +26,9 @@
   }
 
   /* ---------- התמונות מתחלפות באות O ---------- */
-  var EVERY = 3400;                        // כל כמה זמן מתחלפת תמונה, באלפיות שנייה
+  // בטלפון הצילום ממלא את כל המסך, ולכן הוא מתחלף לאט יותר
+  var cover = window.matchMedia("(max-width: 959px) and (orientation: portrait)");
+  function every() { return cover.matches ? 4600 : 3400; }     // כל כמה זמן מתחלפת תמונה, באלפיות שנייה
   var box = hero.querySelector(".hero__photo"), shine = box.querySelector(".hero__shine");
   var pause = $("#hero-pause"), slides = [photo], queue = [], at = 0, timer = 0;
 
@@ -57,7 +59,7 @@
     var away = r.bottom < 80 || r.top > window.innerHeight - 40;
     var resting = away || document.hidden || pause.classList.contains("is-paused");
     if (!resting && slides.length > 1) nextSlide();
-    timer = setTimeout(tickSlides, EVERY);
+    timer = setTimeout(tickSlides, every());
   }
   function startSlides() {
     var net = navigator.connection;
@@ -84,12 +86,22 @@
       hero.style.setProperty("--slip", Math.min(slipMax, y * .4).toFixed(1) + "px");
       hero.style.setProperty("--linger", clamp((strip.getBoundingClientRect().top - 84) / 80, 0, 1).toFixed(2));   // נמוג לפני שהוא מגיע לסרגל העליון
     }
+    // בטלפון הצילום נשאר מעט מאחור, והטקסט נמוג לפני שדף הקורסים מכסה אותו
+    if (!calm.matches && y < window.innerHeight * 1.2) {
+      box.style.transform = cover.matches ? "translateY(" + (y * .3).toFixed(1) + "px)" : "";
+      [letters, words].forEach(function (el) {
+        el.style.transform = cover.matches ? "translateY(" + (y * .14).toFixed(1) + "px)" : "";
+        el.style.opacity = cover.matches ? clamp(1.12 - y / (window.innerHeight * .62), 0, 1).toFixed(3) : "";
+      });
+    }
+    down.classList.toggle("is-gone", y > 40);      // החץ סיים את התפקיד שלו
     top.classList.toggle("is-floating", y > 24);
     tuck(y);
   }
 
   // בטלפון הסרגל מפנה את המסך כשקוראים למטה, וחוזר בגלילה קטנה למעלה.
   // בזמן שקוראים על קורס הוא נשאר, ומציג את שלושת הקורסים במקום חלקי הדף. כך מחליפים קורס בלי לחזור לתמונות
+  var letters = hero.querySelector(".hero__letters"), words = hero.querySelector(".hero__text");
   var panel = $(".courses__panel"), sticky = $("#sticky"), seen = window.scrollY, went = 0, reading = false;
   function tuck(y) {
     var step = y - seen, H = window.innerHeight;

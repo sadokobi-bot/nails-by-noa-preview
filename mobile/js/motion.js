@@ -79,7 +79,7 @@
     else list.reduce(function (p, spec) { return p.then(function () { return loadSlide(spec); }); }, Promise.resolve());
     pause.hidden = false;
     clearTimeout(timer);
-    timer = setTimeout(tickSlides, 3000);
+    timer = setTimeout(tickSlides, cover.matches ? 5000 : 3000);          // בטלפון קודם מסתיימת הכניסה של NOA והכיתוב
   }
   pause.addEventListener("click", function () {
     var stopped = pause.classList.toggle("is-paused");

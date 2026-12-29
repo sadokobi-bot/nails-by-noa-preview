@@ -1080,9 +1080,9 @@ html.a11y-still { scroll-behavior: auto; }
   .hero__n, .hero__o, .hero__a { animation: none; }
   .hero__noa { position: absolute; z-index: 2; left: var(--wl); top: var(--wt); width: var(--w); height: var(--oh); display: block; will-change: transform, opacity; }
   .hero__noa svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; }
-  .noa__fill { position: absolute; inset: 0; will-change: opacity; animation: fill-in 1.2s calc(1.05s + var(--l)) ease-in-out backwards; }
+  .noa__fill { position: absolute; inset: 0; will-change: opacity; animation: fill-in 1s calc(.8s + var(--l)) ease-in-out backwards; }
   .noa__light { will-change: opacity; animation: glow 5s ease-in-out infinite alternate; }
-  .noa__line use { stroke: #F8EAE3; stroke-width: 7; stroke-linecap: butt; stroke-dasharray: 1 1.04; stroke-dashoffset: -1.02; animation: line-in 2.7s var(--l) backwards; }
+  .noa__line use { stroke: #F8EAE3; stroke-width: 7; stroke-linecap: butt; stroke-dasharray: 1 1.04; stroke-dashoffset: -1.02; animation: line-in 2.3s var(--l) backwards; }
   .noa__n { --l: 0s; } .noa__o { --l: .12s; } .noa__a { --l: .24s; }
   .is-line .noa__fill { animation: open-up 3.2s var(--l) ease-in-out both; }
   .is-line .noa__line use { animation: line-over 3.2s var(--l) both; }
@@ -1090,19 +1090,23 @@ html.a11y-still { scroll-behavior: auto; }
 
   .hero__text { z-index: 3; width: auto; padding-top: clamp(.875rem, 2.4vh, 1.25rem); color: #fff; pointer-events: none; }
   .hero__text a { pointer-events: auto; }
-  .hero h1 { color: #fff; font-size: max(1rem, calc(var(--box) * .068)); font-weight: 600; line-height: 1.35; white-space: nowrap; animation: enter .7s .6s var(--out) backwards; }
+  .hero h1 { color: #fff; font-size: max(1rem, calc(var(--box) * .068)); font-weight: 600; line-height: 1.35; white-space: nowrap; }
   .hero__wide { display: none; }
   .hero__narrow { display: block; }
-  .hero__caption { display: block; width: var(--box); height: auto; margin-inline: auto; overflow: visible; fill: currentColor; }
+  .hero__caption { display: block; width: var(--box); height: auto; margin-inline: auto; overflow: visible; clip-path: inset(-1px); fill: currentColor; }
+  /* אחרי NOA: המילים עולות מתוך קו נסתר, אחת אחרי השנייה מימין לשמאל. אחריהן הכפתור והחץ */
+  .hero__caption path { animation: word-up 1s calc(1.75s + var(--i) * .11s) cubic-bezier(.16, 1, .3, 1) backwards; }
+  .hero__narrow { animation: enter .7s 1.75s var(--out) backwards; }
+  .hero__actions { animation-delay: 2.15s; }
   .hero__line, .hero__text > p { display: none; }
   .hero__actions { justify-content: center; margin-top: clamp(1.25rem, 3.8vh, 2rem); }
   .hero__actions .btn { flex: 0 0 auto; min-height: 3.125rem; padding: .25rem 2rem .375rem; background: #FFF6F0; color: #5F3528; font-size: 1.0625rem; }
   .hero__actions .btn--go { justify-content: center; padding-inline: 2rem; }
   .hero__actions .btn--go svg { display: none; }
 
-  .hero__down { position: absolute; z-index: 3; left: calc(50% - 1.5rem); top: calc(var(--svh) - 4rem - env(safe-area-inset-bottom)); display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; color: #fff; animation: enter .7s 1.2s var(--out) backwards; transition: opacity .3s, visibility .3s; }
+  .hero__down { position: absolute; z-index: 3; left: calc(50% - 1.5rem); top: calc(var(--svh) - 4rem - env(safe-area-inset-bottom)); display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; color: #fff; animation: enter .7s 2.5s var(--out) backwards; transition: opacity .3s, visibility .3s; }
   .hero__down.is-gone:not(:focus-visible) { opacity: 0; visibility: hidden; }
-  .hero__down svg { width: 1.625rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; animation: beckon 2.4s 2.2s ease-in-out infinite; }
+  .hero__down svg { width: 1.625rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; animation: beckon 2.4s 3.6s ease-in-out infinite; }
   .hero__down.is-gone svg { animation-play-state: paused; }
   .hero__down:focus-visible { outline: 3px solid #fff; outline-offset: -2px; }
 
@@ -1119,6 +1123,7 @@ html.a11y-still { scroll-behavior: auto; }
 }
 @keyframes line-in { from { stroke-dashoffset: 1.02; animation-timing-function: cubic-bezier(.6, 0, .3, 1); } 50% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.65, 0, .35, 1); } to { stroke-dashoffset: -1.02; } }
 @keyframes line-over { from { stroke-dashoffset: 1.02; animation-timing-function: cubic-bezier(.5, 0, .3, 1); } 34%, 52% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.65, 0, .35, 1); } to { stroke-dashoffset: -1.02; } }
+@keyframes word-up { from { transform: translateY(1080px); opacity: 0; } 30% { opacity: 1; } }
 @keyframes fill-in { from { opacity: 0; } }
 @keyframes open-up { 0%, 100% { opacity: 1; } 32%, 52% { opacity: 0; } 86% { opacity: 1; } }
 @keyframes glow { from { opacity: 0; } to { opacity: 1; } }

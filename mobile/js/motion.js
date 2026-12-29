@@ -33,22 +33,12 @@
   var pause = $("#hero-pause"), slides = [photo], queue = [], at = 0, timer = 0;
 
   /* ---------- טלפון: האותיות ---------- */
-  var ink = hero.querySelector(".hero__letters");
+  var noa = hero.querySelector(".hero__noa");
   function outline() {                     // האותיות חוזרות לרגע לקו דק. התנועה עצמה ב-style.css
     if (!cover.matches) return;
-    ink.classList.remove("is-line"); void ink.getBoundingClientRect(); ink.classList.add("is-line");
+    noa.classList.remove("is-line"); void noa.offsetWidth; noa.classList.add("is-line");
   }
-  function silk() {
-    ink.querySelector(".hero__ink").setAttribute("fill", cover.matches ? "url(#silk)" : "url(#fade)");
-    if (!cover.matches || calm.matches || ink.querySelector("animateTransform")) return;
-    var flow = document.createElementNS("http://www.w3.org/2000/svg", "animateTransform");
-    [["attributeName", "gradientTransform"], ["type", "translate"], ["from", "0 0"], ["to", "1700 620"], ["dur", "12s"], ["repeatCount", "indefinite"]].forEach(function (a) { flow.setAttribute(a[0], a[1]); });
-    ink.querySelector("#silk").appendChild(flow);
-    // עומד כשהפתיחה לא על המסך
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { ink[e[e.length - 1].isIntersecting ? "unpauseAnimations" : "pauseAnimations"](); }).observe(hero);
-  }
-  silk();
-  if (cover.addEventListener) cover.addEventListener("change", silk);
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { noa.classList.toggle("is-away", !e[e.length - 1].isIntersecting); }).observe(hero);
 
   function loadSlide(spec) {
     var part = spec.split(":"), img = new Image();
@@ -108,7 +98,7 @@
     // בטלפון הצילום נשאר מעט מאחור, והטקסט נמוג לפני שדף הקורסים מכסה אותו
     if (!calm.matches && y < window.innerHeight * 1.2) {
       box.style.transform = cover.matches ? "translateY(" + (y * .3).toFixed(1) + "px)" : "";
-      [letters, words].forEach(function (el) {
+      [noa, words].forEach(function (el) {
         el.style.transform = cover.matches ? "translateY(" + (y * .14).toFixed(1) + "px)" : "";
         el.style.opacity = cover.matches ? clamp(1.12 - y / (window.innerHeight * .62), 0, 1).toFixed(3) : "";
       });
@@ -120,7 +110,7 @@
 
   // בטלפון הסרגל מפנה את המסך כשקוראים למטה, וחוזר בגלילה קטנה למעלה.
   // בזמן שקוראים על קורס הוא נשאר, ומציג את שלושת הקורסים במקום חלקי הדף. כך מחליפים קורס בלי לחזור לתמונות
-  var letters = hero.querySelector(".hero__letters"), words = hero.querySelector(".hero__text");
+  var words = hero.querySelector(".hero__text");
   var panel = $(".courses__panel"), sticky = $("#sticky"), seen = window.scrollY, went = 0, reading = false;
   function tuck(y) {
     var step = y - seen, H = window.innerHeight;

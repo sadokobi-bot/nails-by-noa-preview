@@ -70,10 +70,9 @@
               <stop offset=".5" stop-color="#EACFC7"/>
               <stop offset="1" stop-color="#F1DFD6"/>
             </linearGradient>
-            <!-- טלפון: משי שזורם לאט בתוך האותיות. motion.js מחבר אותו ומזיז אותו -->
-            <linearGradient id="silk" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1700" y2="620" spreadMethod="repeat">
-              <stop offset="0" stop-color="#E0B6AB"/><stop offset=".22" stop-color="#F3E2DA"/><stop offset=".42" stop-color="#E7C6BB"/><stop offset=".6" stop-color="#FAF1EC"/><stop offset=".8" stop-color="#DEB1A5"/><stop offset="1" stop-color="#E0B6AB"/>
-            </linearGradient>
+            <!-- טלפון: שני מצבים של אותו משי. אחד נמוג אל השני, והאור נראה זז -->
+            <linearGradient id="silk" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="1490" y2="728"><stop offset="0" stop-color="#DEB3A7"/><stop offset=".3" stop-color="#F1DDD4"/><stop offset=".55" stop-color="#E3BEB2"/><stop offset=".8" stop-color="#F8ECE6"/><stop offset="1" stop-color="#E6C5BA"/></linearGradient>
+            <linearGradient id="silk-b" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="1490" y2="728"><stop offset="0" stop-color="#F7E9E2"/><stop offset=".28" stop-color="#E2BCB0"/><stop offset=".52" stop-color="#F9EFEA"/><stop offset=".78" stop-color="#DFB4A8"/><stop offset="1" stop-color="#F3E2DA"/></linearGradient>
             <!-- גרעיניות נייר כמעט שקופה. נוצרת ב-source/make_grain.py -->
             <pattern id="grain" patternUnits="userSpaceOnUse" width="180" height="180"><image href="images/grain.webp" width="180" height="180"/></pattern>
           </defs>
@@ -84,6 +83,14 @@
           </g>
           <g class="hero__grain" fill="url(#grain)"><use class="hero__n" href="#letter-n"/><use class="hero__o" href="#letter-o"/><use class="hero__a" href="#letter-a"/></g>
         </svg>
+
+        <!-- רק בטלפון: אותן אותיות בשכבות נפרדות. כל אות היא שכבה שרק נמוגה, והקו מצויר ונמחק מעליהן -->
+        <div class="hero__noa" aria-hidden="true">
+          <span class="noa__fill noa__n"><svg viewBox="0 0 1552 728" fill="url(#silk)"><use href="#letter-n"/></svg><svg class="noa__light" viewBox="0 0 1552 728" fill="url(#silk-b)"><use href="#letter-n"/></svg></span>
+          <span class="noa__fill noa__o"><svg viewBox="0 0 1552 728" fill="url(#silk)"><use href="#letter-o"/></svg><svg class="noa__light" viewBox="0 0 1552 728" fill="url(#silk-b)"><use href="#letter-o"/></svg></span>
+          <span class="noa__fill noa__a"><svg viewBox="0 0 1552 728" fill="url(#silk)"><use href="#letter-a"/></svg><svg class="noa__light" viewBox="0 0 1552 728" fill="url(#silk-b)"><use href="#letter-a"/></svg></span>
+          <svg class="noa__line" viewBox="0 0 1552 728" fill="none"><use class="noa__n" href="#letter-n"/><use class="noa__o" href="#letter-o"/><use class="noa__a" href="#letter-a"/></svg>
+        </div>
 
         <!-- התמונה הראשונה כאן. השאר נטענות אחריה ומתחלפות באות O, לפי הסדר ב-data-slides -->
         <div class="hero__photo" data-slides="hero-burgundy:700,1195 hero-nude:700,1100,1440 hero-navy:700,1100,1440 hero-gel:700,1100,1440 hero-dots:700,1100,1440">

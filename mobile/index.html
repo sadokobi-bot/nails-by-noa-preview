@@ -70,23 +70,19 @@
               <stop offset=".5" stop-color="#EACFC7"/>
               <stop offset="1" stop-color="#F1DFD6"/>
             </linearGradient>
-            <linearGradient id="coat" gradientUnits="userSpaceOnUse" x1="160" y1="0" x2="1392" y2="728"><stop offset="0"/><stop offset=".5"/><stop offset="1"/></linearGradient>
-            <linearGradient id="gleam"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-            <clipPath id="noa"><use href="#letter-n"/><use href="#letter-o"/><use href="#letter-a"/></clipPath>
+            <!-- טלפון: משי שזורם לאט בתוך האותיות. motion.js מחבר אותו ומזיז אותו -->
+            <linearGradient id="silk" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1700" y2="620" spreadMethod="repeat">
+              <stop offset="0" stop-color="#E0B6AB"/><stop offset=".22" stop-color="#F3E2DA"/><stop offset=".42" stop-color="#E7C6BB"/><stop offset=".6" stop-color="#FAF1EC"/><stop offset=".8" stop-color="#DEB1A5"/><stop offset="1" stop-color="#E0B6AB"/>
+            </linearGradient>
             <!-- גרעיניות נייר כמעט שקופה. נוצרת ב-source/make_grain.py -->
             <pattern id="grain" patternUnits="userSpaceOnUse" width="180" height="180"><image href="images/grain.webp" width="180" height="180"/></pattern>
           </defs>
           <g class="hero__ink" fill="url(#fade)">
-            <path id="letter-n" class="hero__n" d="M316 17C315 11 311 8 306 8H31C24 8 20 12 20 19V710C20 717 24 721 31 721H188C195 721 199 717 199 710L182 209C182 202 185 199 190 199H193C199 199 202 202 203 209L262 712C263 718 266 721 272 721H548C555 721 558 717 558 710V18C558 11 555 8 548 8H390C383 8 379 11 379 18L396 520C396 527 393 530 388 530H384C380 530 377 527 376 520Z"/>
-            <path id="letter-o" class="hero__o" d="M808 0C735 0 683 13 650 40C615 67 598 111 598 171V556C598 617 615 662 650 689C683 715 736 728 808 728C879 728 931 715 965 689C999 662 1016 617 1016 556V171C1016 111 999 67 965 40C932 13 879 0 808 0ZM808 582C788 582 778 573 778 556V171C778 154 788 145 808 145C827 145 836 154 836 171V556C836 573 827 582 808 582Z"/>
-            <path id="letter-a" class="hero__a" d="M1352 717C1352 720 1354 721 1357 721H1536C1540 721 1542 719 1542 715L1454 26C1452 14 1445 8 1433 8H1156C1143 8 1136 14 1134 26L1046 715C1046 719 1047 721 1050 721H1231C1234 721 1235 720 1235 717L1255 533H1333ZM1322 408H1266L1280 184C1281 170 1286 163 1293 163H1295C1303 163 1307 170 1308 184Z"/>
+            <path id="letter-n" pathLength="1" class="hero__n" d="M316 17C315 11 311 8 306 8H31C24 8 20 12 20 19V710C20 717 24 721 31 721H188C195 721 199 717 199 710L182 209C182 202 185 199 190 199H193C199 199 202 202 203 209L262 712C263 718 266 721 272 721H548C555 721 558 717 558 710V18C558 11 555 8 548 8H390C383 8 379 11 379 18L396 520C396 527 393 530 388 530H384C380 530 377 527 376 520Z"/>
+            <path id="letter-o" pathLength="1" class="hero__o" d="M808 0C735 0 683 13 650 40C615 67 598 111 598 171V556C598 617 615 662 650 689C683 715 736 728 808 728C879 728 931 715 965 689C999 662 1016 617 1016 556V171C1016 111 999 67 965 40C932 13 879 0 808 0ZM808 582C788 582 778 573 778 556V171C778 154 788 145 808 145C827 145 836 154 836 171V556C836 573 827 582 808 582Z"/>
+            <path id="letter-a" pathLength="1" class="hero__a" d="M1352 717C1352 720 1354 721 1357 721H1536C1540 721 1542 719 1542 715L1454 26C1452 14 1445 8 1433 8H1156C1143 8 1136 14 1134 26L1046 715C1046 719 1047 721 1050 721H1231C1234 721 1235 720 1235 717L1255 533H1333ZM1322 408H1266L1280 184C1281 170 1286 163 1293 163H1295C1303 163 1307 170 1308 184Z"/>
           </g>
-          <!-- רק בטלפון: לק נוזלי שעולה בתוך האותיות כשהצילום מתחלף, וברק שעובר עליהן. ראו lacquer ב-motion.js -->
-          <g class="hero__lacquer" clip-path="url(#noa)">
-            <path class="hero__wave" fill="url(#coat)" d="M-800 0q97 -52 194 0q97 52 194 0q97 -52 194 0q97 52 194 0q97 -52 194 0q97 52 194 0q97 -52 194 0q97 52 194 0q97 -52 194 0q97 52 194 0q97 -52 194 0q97 52 194 0q97 -52 194 0q97 52 194 0q97 -52 194 0q97 52 194 0q97 -52 194 0q97 52 194 0q97 -52 194 0q97 52 194 0q97 -52 194 0V900H-800z"/>
-            <path class="hero__gloss" fill="url(#gleam)" d="M0-60h420l-200 850H-200z"/>
-          </g>
-          <g fill="url(#grain)"><use class="hero__n" href="#letter-n"/><use class="hero__o" href="#letter-o"/><use class="hero__a" href="#letter-a"/></g>
+          <g class="hero__grain" fill="url(#grain)"><use class="hero__n" href="#letter-n"/><use class="hero__o" href="#letter-o"/><use class="hero__a" href="#letter-a"/></g>
         </svg>
 
         <!-- התמונה הראשונה כאן. השאר נטענות אחריה ומתחלפות באות O, לפי הסדר ב-data-slides -->

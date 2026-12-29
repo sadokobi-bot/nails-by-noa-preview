@@ -28,37 +28,30 @@
   /* ---------- התמונות מתחלפות באות O ---------- */
   // בטלפון הצילום ממלא את כל המסך, ולכן הוא מתחלף לאט יותר
   var cover = window.matchMedia("(max-width: 959px) and (orientation: portrait)");
-  function every() { return cover.matches ? 4600 : 3400; }     // כל כמה זמן מתחלפת תמונה, באלפיות שנייה
+  function every() { return cover.matches ? 5400 : 3400; }     // כל כמה זמן מתחלפת תמונה, באלפיות שנייה
   var box = hero.querySelector(".hero__photo"), shine = box.querySelector(".hero__shine");
   var pause = $("#hero-pause"), slides = [photo], queue = [], at = 0, timer = 0;
 
-  /* ---------- טלפון: לק על NOA ---------- */
-  // בכל החלפת צילום עולה באותיות לק בגוון בהיר שנלקח ממנו, ובסוף עובר ברק. שלושת הצבעים הם המעבר מ-N אל A
-  var COATS = {
-    "": ["#E1BAB0", "#EACFC7", "#F1DFD6"],                    // הגוון של המותג, כמו במחשב
-    "hero-burgundy": ["#D8A09F", "#E5BCB8", "#F1D9D2"],
-    "hero-nude": ["#E8C5B1", "#F0D7C7", "#F7E8DD"],
-    "hero-navy": ["#BFC4D0", "#D5D7DE", "#EBE9EB"],
-    "hero-gel": ["#EFC4C2", "#F6DAD7", "#FCEEEB"],
-    "hero-dots": ["#E8D4AE", "#F0E1C7", "#F8EEDF"]
-  };
-  var ink = hero.querySelector(".hero__letters"), wave = ink.querySelector(".hero__wave"), gloss = ink.querySelector(".hero__gloss");
-  function mix(id, tint) { all("#" + id + " stop").forEach(function (s, i) { s.style.stopColor = tint ? tint[i] : ""; }); }
-  function shineInk() { ink.classList.remove("is-glossy"); void ink.getBoundingClientRect(); ink.classList.add("is-glossy"); }
-  function lacquer(slide) {
+  /* ---------- טלפון: האותיות ---------- */
+  var ink = hero.querySelector(".hero__letters");
+  function outline() {                     // האותיות חוזרות לרגע לקו דק. התנועה עצמה ב-style.css
     if (!cover.matches) return;
-    var tint = COATS[slide.coat || ""];
-    mix("coat", tint);
-    ink.classList.remove("is-painting"); void ink.getBoundingClientRect();
-    ink.classList.add("is-painting");
-    wave.onanimationend = function () { mix("fade", tint); ink.classList.remove("is-painting"); shineInk(); };
+    ink.classList.remove("is-line"); void ink.getBoundingClientRect(); ink.classList.add("is-line");
   }
-  gloss.addEventListener("animationend", function () { ink.classList.remove("is-glossy"); });
-  cover.addEventListener("change", function () { if (!cover.matches) { ink.classList.remove("is-painting", "is-glossy"); mix("fade"); } });
+  function silk() {
+    ink.querySelector(".hero__ink").setAttribute("fill", cover.matches ? "url(#silk)" : "url(#fade)");
+    if (!cover.matches || calm.matches || ink.querySelector("animateTransform")) return;
+    var flow = document.createElementNS("http://www.w3.org/2000/svg", "animateTransform");
+    [["attributeName", "gradientTransform"], ["type", "translate"], ["from", "0 0"], ["to", "1700 620"], ["dur", "12s"], ["repeatCount", "indefinite"]].forEach(function (a) { flow.setAttribute(a[0], a[1]); });
+    ink.querySelector("#silk").appendChild(flow);
+    // עומד כשהפתיחה לא על המסך
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { ink[e[e.length - 1].isIntersecting ? "unpauseAnimations" : "pauseAnimations"](); }).observe(hero);
+  }
+  silk();
+  if (cover.addEventListener) cover.addEventListener("change", silk);
 
   function loadSlide(spec) {
     var part = spec.split(":"), img = new Image();
-    img.coat = part[0];
     img.alt = "";                          // קישוט. התמונה הראשונה מתוארת ב-alt שלה
     img.width = 1440; img.height = 1920;
     img.sizes = photo.sizes;
@@ -76,7 +69,7 @@
     void to.offsetWidth;                   // מתחיל את האנימציה מחדש
     to.classList.add("is-in");
     shine.classList.add("is-in");
-    lacquer(to);
+    outline();
     if (queue.length) loadSlide(queue.shift());
   }
   function tickSlides() {
@@ -95,7 +88,6 @@
     if (phone.matches) { queue = list.slice(1); loadSlide(list[0]); }
     else list.reduce(function (p, spec) { return p.then(function () { return loadSlide(spec); }); }, Promise.resolve());
     pause.hidden = false;
-    if (cover.matches) setTimeout(shineInk, 1500);          // ברק ראשון, מיד אחרי שהאותיות התייצבו
     clearTimeout(timer);
     timer = setTimeout(tickSlides, 3000);
   }

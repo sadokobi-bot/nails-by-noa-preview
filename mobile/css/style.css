@@ -1042,7 +1042,7 @@ html.a11y-still { scroll-behavior: auto; }
    הפתיחה בטלפון (ובטאבלט לאורך): צילומים מתחלפים על כל המסך, השחרה אחידה מעליהם,
    ובמרכז NOA, הכותרת בשורה אחת קטנה ברוחב שלה, והכפתור. הקורסים עולים על דף מעוגל שמחליק מעל הצילום
    ========================================================= */
-.hero__down, .hero__lacquer { display: none; }
+.hero__down { display: none; }
 @media (max-width: 959px) and (orientation: portrait) {
   .hero {
     --box: min(calc(var(--full) * .78), calc(var(--svh) * .5));                   /* רוחב המילה והכותרת */
@@ -1066,15 +1066,17 @@ html.a11y-still { scroll-behavior: auto; }
     background: linear-gradient(rgb(24 14 10 / .42), transparent 8rem), radial-gradient(120% 34% at 50% 66%, rgb(24 14 10 / .34), transparent), rgb(24 14 10 / .4);
   }
   .hero__letters { z-index: 2; }
-  .hero__o { display: block; animation-delay: .15s; }
+  .hero__o { display: block; }
+  .hero__grain { display: none; }          /* כאן המרקם הוא המשי הזורם */
   .hero__pause { z-index: 3; }
 
-  /* לק: גל נוזלי עולה בתוך האותיות יחד עם הצילום החדש, ואחריו ברק אחד */
-  .hero__lacquer { display: block; }
-  .hero__wave { transform: translateY(800px); stroke: rgb(255 255 255 / .75); stroke-width: 9; }
-  .hero__gloss { transform: translateX(-700px); }
-  .is-painting .hero__wave { animation: pour 1.7s cubic-bezier(.45, .05, .3, 1) forwards; }
-  .is-glossy .hero__gloss { animation: gleam 1.15s ease-in-out; }
+  /* NOA: מצוירת בקו דק ומתמלאת. כשהצילום מתחלף היא חוזרת לרגע לקו, אות אחרי אות, ורואים דרכה את הציפורניים */
+  .hero__ink path { stroke: #F6E6DE; stroke-width: 7; stroke-dasharray: 1; stroke-opacity: 0; animation: draw 1.35s cubic-bezier(.6, 0, .2, 1) backwards, fill-in 1s .95s ease-out backwards; }
+  .hero__ink .hero__o { animation-delay: .1s, 1.07s; }
+  .hero__ink .hero__a { animation-delay: .2s, 1.19s; }
+  .is-line .hero__ink path { animation: hollow 2.9s ease-in-out both; }
+  .is-line .hero__ink .hero__o { animation-delay: .1s; }
+  .is-line .hero__ink .hero__a { animation-delay: .2s; }
 
   .hero__text { z-index: 3; width: auto; padding-top: clamp(.875rem, 2.4vh, 1.25rem); color: #fff; pointer-events: none; }
   .hero__text a { pointer-events: auto; }
@@ -1101,8 +1103,9 @@ html.a11y-still { scroll-behavior: auto; }
   /* טקסט מוגדל או גופן אחר: הכותרת נשברת לשתי שורות במקום לצאת מהמסך */
   :is(.a11y-size-1, .a11y-size-2, .a11y-font, .a11y-space) .hero h1 { width: auto; padding-inline: 1.25rem; white-space: normal; text-wrap: balance; }
 }
-@keyframes pour { from { transform: translate(0, 780px); } to { transform: translate(-776px, -60px); } }
-@keyframes gleam { from { transform: translateX(-450px); } to { transform: translateX(1800px); } }
+@keyframes draw { from { stroke-dashoffset: 1; stroke-opacity: 1; } 99% { stroke-opacity: 1; } }
+@keyframes fill-in { from { fill-opacity: 0; } }
+@keyframes hollow { 0%, 100% { fill-opacity: 1; stroke-opacity: 0; } 8% { stroke-opacity: 1; } 27%, 54% { fill-opacity: 0; stroke-opacity: 1; } 90% { stroke-opacity: .6; } }
 @keyframes melt { from { opacity: 0; } }
 @keyframes beckon { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(.3125rem); } }
 

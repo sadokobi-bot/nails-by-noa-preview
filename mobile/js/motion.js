@@ -32,8 +32,33 @@
   var box = hero.querySelector(".hero__photo"), shine = box.querySelector(".hero__shine");
   var pause = $("#hero-pause"), slides = [photo], queue = [], at = 0, timer = 0;
 
+  /* ---------- טלפון: לק על NOA ---------- */
+  // בכל החלפת צילום עולה באותיות לק בגוון בהיר שנלקח ממנו, ובסוף עובר ברק. שלושת הצבעים הם המעבר מ-N אל A
+  var COATS = {
+    "": ["#E1BAB0", "#EACFC7", "#F1DFD6"],                    // הגוון של המותג, כמו במחשב
+    "hero-burgundy": ["#D8A09F", "#E5BCB8", "#F1D9D2"],
+    "hero-nude": ["#E8C5B1", "#F0D7C7", "#F7E8DD"],
+    "hero-navy": ["#BFC4D0", "#D5D7DE", "#EBE9EB"],
+    "hero-gel": ["#EFC4C2", "#F6DAD7", "#FCEEEB"],
+    "hero-dots": ["#E8D4AE", "#F0E1C7", "#F8EEDF"]
+  };
+  var ink = hero.querySelector(".hero__letters"), wave = ink.querySelector(".hero__wave"), gloss = ink.querySelector(".hero__gloss");
+  function mix(id, tint) { all("#" + id + " stop").forEach(function (s, i) { s.style.stopColor = tint ? tint[i] : ""; }); }
+  function shineInk() { ink.classList.remove("is-glossy"); void ink.getBoundingClientRect(); ink.classList.add("is-glossy"); }
+  function lacquer(slide) {
+    if (!cover.matches) return;
+    var tint = COATS[slide.coat || ""];
+    mix("coat", tint);
+    ink.classList.remove("is-painting"); void ink.getBoundingClientRect();
+    ink.classList.add("is-painting");
+    wave.onanimationend = function () { mix("fade", tint); ink.classList.remove("is-painting"); shineInk(); };
+  }
+  gloss.addEventListener("animationend", function () { ink.classList.remove("is-glossy"); });
+  cover.addEventListener("change", function () { if (!cover.matches) { ink.classList.remove("is-painting", "is-glossy"); mix("fade"); } });
+
   function loadSlide(spec) {
     var part = spec.split(":"), img = new Image();
+    img.coat = part[0];
     img.alt = "";                          // קישוט. התמונה הראשונה מתוארת ב-alt שלה
     img.width = 1440; img.height = 1920;
     img.sizes = photo.sizes;
@@ -51,6 +76,7 @@
     void to.offsetWidth;                   // מתחיל את האנימציה מחדש
     to.classList.add("is-in");
     shine.classList.add("is-in");
+    lacquer(to);
     if (queue.length) loadSlide(queue.shift());
   }
   function tickSlides() {
@@ -69,6 +95,7 @@
     if (phone.matches) { queue = list.slice(1); loadSlide(list[0]); }
     else list.reduce(function (p, spec) { return p.then(function () { return loadSlide(spec); }); }, Promise.resolve());
     pause.hidden = false;
+    if (cover.matches) setTimeout(shineInk, 1500);          // ברק ראשון, מיד אחרי שהאותיות התייצבו
     clearTimeout(timer);
     timer = setTimeout(tickSlides, 3000);
   }

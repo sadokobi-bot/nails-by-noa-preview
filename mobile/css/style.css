@@ -1042,7 +1042,7 @@ html.a11y-still { scroll-behavior: auto; }
    הפתיחה בטלפון (ובטאבלט לאורך): צילומים מתחלפים על כל המסך, השחרה אחידה מעליהם,
    ובמרכז NOA, הכותרת בשורה אחת קטנה ברוחב שלה, והכפתור. הקורסים עולים על דף מעוגל שמחליק מעל הצילום
    ========================================================= */
-.hero__down { display: none; }
+.hero__down, .hero__lacquer { display: none; }
 @media (max-width: 959px) and (orientation: portrait) {
   .hero {
     --box: min(calc(var(--full) * .78), calc(var(--svh) * .5));                   /* רוחב המילה והכותרת */
@@ -1069,6 +1069,13 @@ html.a11y-still { scroll-behavior: auto; }
   .hero__o { display: block; animation-delay: .15s; }
   .hero__pause { z-index: 3; }
 
+  /* לק: גל נוזלי עולה בתוך האותיות יחד עם הצילום החדש, ואחריו ברק אחד */
+  .hero__lacquer { display: block; }
+  .hero__wave { transform: translateY(800px); stroke: rgb(255 255 255 / .75); stroke-width: 9; }
+  .hero__gloss { transform: translateX(-700px); }
+  .is-painting .hero__wave { animation: pour 1.7s cubic-bezier(.45, .05, .3, 1) forwards; }
+  .is-glossy .hero__gloss { animation: gleam 1.15s ease-in-out; }
+
   .hero__text { z-index: 3; width: auto; padding-top: clamp(.875rem, 2.4vh, 1.25rem); color: #fff; pointer-events: none; }
   .hero__text a { pointer-events: auto; }
   .hero h1 { color: #fff; font-size: max(1rem, calc(var(--box) * .068)); font-weight: 600; line-height: 1.35; white-space: nowrap; animation: enter .7s .6s var(--out) backwards; }
@@ -1094,6 +1101,8 @@ html.a11y-still { scroll-behavior: auto; }
   /* טקסט מוגדל או גופן אחר: הכותרת נשברת לשתי שורות במקום לצאת מהמסך */
   :is(.a11y-size-1, .a11y-size-2, .a11y-font, .a11y-space) .hero h1 { width: auto; padding-inline: 1.25rem; white-space: normal; text-wrap: balance; }
 }
+@keyframes pour { from { transform: translate(0, 780px); } to { transform: translate(-776px, -60px); } }
+@keyframes gleam { from { transform: translateX(-450px); } to { transform: translateX(1800px); } }
 @keyframes melt { from { opacity: 0; } }
 @keyframes beckon { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(.3125rem); } }
 

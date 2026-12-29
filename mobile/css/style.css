@@ -1029,7 +1029,6 @@ html.a11y-still { scroll-behavior: auto; }
   .after svg { width: 2.25rem; padding: .5rem; stroke-width: 1.9; }
   .after h3 { padding-top: .3125rem; font-size: 1.125rem; }
   .after p { margin-top: .125rem; font-size: 1rem; }
-  .courses { padding-bottom: 0; }
   .courses__panel { gap: 0; }
 
   /* התוכנית סגורה עד שלוחצים: שורה אחת עם שם, תקציר וחץ. המצב משותף לשלושת הקורסים. בלי JavaScript היא פתוחה */
@@ -1039,7 +1038,7 @@ html.a11y-still { scroll-behavior: auto; }
   .plan-toggle { display: contents; }
   .plan-toggle button { position: absolute; z-index: 1; inset: 0 calc(var(--side) * -1); padding: 0; border: 0; background: none; cursor: pointer; }
   .plan-toggle button:focus-visible { outline-offset: -4px; }
-  .plan-toggle svg { grid-column: 2; grid-row: 1 / span 2; width: 2.75rem; padding: .8125rem; border-radius: 50%; background: var(--nude); fill: none; stroke: var(--brand); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .45s var(--out), background-color .3s, stroke .3s; }
+  .plan-toggle svg { grid-column: 2; grid-row: 1 / span 2; width: 2.75rem; padding: .8125rem; border-radius: 50%; background: #fff; fill: none; stroke: var(--brand); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .45s var(--out), background-color .3s, stroke .3s; }
   .plan-toggle small { grid-column: 1; margin-top: .125rem; color: var(--ink-soft); font-size: 1rem; line-height: 1.4; }
   .js .course__planhead > p { grid-column: 1 / -1; overflow: hidden; max-height: 0; margin: 0; opacity: 0; transition: max-height .45s var(--out), opacity .3s, margin .45s; }
   .js .plan-body { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .5s cubic-bezier(.5, 0, .2, 1), visibility 0s .5s; }
@@ -1048,13 +1047,11 @@ html.a11y-still { scroll-behavior: auto; }
   .is-plan-open .plan-body { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .85s cubic-bezier(.22, 1, .36, 1), visibility 0s; }
   .is-plan-open .plan-body > .after { padding-bottom: 2.5rem; transition-duration: .85s; transition-timing-function: cubic-bezier(.22, 1, .36, 1); }
 
-  /* סגורה, היא חלק מהדף בין שני קווים דקים. בפתיחה הרקע נצבע, קו נמשך מלמעלה למטה, וכל מספר וטקסט נכנסים כשהוא מגיע אליהם */
-  .js .course__plan, .js .plan-body > .after { background: transparent; transition: background-color .6s, padding .5s cubic-bezier(.5, 0, .2, 1); }
-  .js .course__planhead::before, .js .course__planhead::after { content: ""; position: absolute; inset-inline: 0; height: 1px; background: var(--nude-deep); opacity: .55; transition: opacity .4s, transform .6s var(--out); }
-  .js .course__planhead::before { top: 0; }
-  .js .course__planhead::after { bottom: 0; }
-  .is-plan-open :is(.course__plan, .plan-body > .after) { background: var(--blush); }
-  .is-plan-open .course__planhead::before, .is-plan-open .course__planhead::after { opacity: 0; transform: scaleX(.3); }
+  /* התוכנית יושבת על פס בגוון ניוד, גם כשהיא סגורה. בפתיחה קו נמשך מלמעלה למטה, וכל מספר וטקסט נכנסים כשהוא מגיע אליהם */
+  .js .course__plan, .js .plan-body > .after { background: #F3E3DB; }
+  /* נועה מתחילה על דף לבן מעוגל שעולה מעל הפס, כך שברור שזה חלק חדש */
+  .courses { padding-bottom: 2.25rem; background: linear-gradient(var(--blush), var(--shell) 16rem calc(100% - 6rem), #F3E3DB 0); }
+  .about { position: relative; z-index: 1; margin-top: -2rem; padding-top: 3rem; border-radius: 2rem 2rem 0 0; background: #fff; }
   .steps li:nth-child(1) { --n: 0; } .steps li:nth-child(2) { --n: 1; } .steps li:nth-child(3) { --n: 2; } .steps li:nth-child(4) { --n: 3; } .steps li:nth-child(5) { --n: 4; } .steps li:nth-child(6) { --n: 5; }
   .js .steps li { --at: calc(.16s + var(--n) * .13s); }
   .js .after { --at: calc(.16s + var(--count, 6) * .13s); }
